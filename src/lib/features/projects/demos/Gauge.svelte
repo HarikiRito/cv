@@ -27,11 +27,11 @@
 	}
 	circle {
 		fill: none;
-		stroke: #00000017;
+		stroke: #0a14302b;
 		stroke-width: 20;
 	}
 	.value {
-		stroke: #1f9d63;
+		stroke: var(--color-dot);
 		stroke-linecap: round;
 		stroke-dashoffset: var(--to);
 		transform: rotate(-90deg);
@@ -54,7 +54,7 @@
 	b {
 		font-size: 72px;
 		font-weight: 800;
-		letter-spacing: -0.05em;
+		letter-spacing: -0.03em;
 		line-height: 1;
 	}
 </style>

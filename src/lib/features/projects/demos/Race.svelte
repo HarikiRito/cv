@@ -28,14 +28,14 @@
 	span {
 		font-size: clamp(26px, 3.2vw, 42px);
 		font-weight: 800;
-		letter-spacing: -0.04em;
+		letter-spacing: -0.03em;
 	}
 	.lane {
 		position: relative;
 		height: 68px;
 		margin-top: 8px;
 		border-radius: 34px;
-		background: #00000017;
+		background: #0a14302b;
 	}
 	i {
 		position: absolute;

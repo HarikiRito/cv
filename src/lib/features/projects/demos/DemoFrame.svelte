@@ -1,35 +1,20 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { whenVisible } from '#lib/features/journey/motion.js';
+	import { whenEntering } from '#lib/features/journey/motion.js';
 
-	interface Props {
-		/** Text for the replay button. Leave out for demos with their own controls. */
-		action?: string;
-		/** `run` goes up on every replay, so a demo can vary what it shows. */
-		children: Snippet<[number]>;
-	}
-	const { action, children }: Props = $props();
+	const { children }: { children: Snippet } = $props();
 	let run = $state(0);
 </script>
 
-<!-- Demos are CSS animations. They start when seen, and re-mounting them starts them again. -->
-<div class="frame" {@attach whenVisible(() => (run = Math.max(run, 1)), 0.4)}>
+<!-- Demos are CSS animations. Re-mounting them starts them again each time they scroll into view. -->
+<div class="frame" {@attach whenEntering(() => run++)}>
 	{#key run}
-		<div class={['stage', { waiting: action && run === 0 }]}>{@render children(run)}</div>
+		<div class={{ waiting: run === 0 }}>{@render children()}</div>
 	{/key}
-	{#if action}
-		<button type="button" class="pill" onclick={() => run++}>{action}</button>
-	{/if}
 </div>
 
 <style>
 	.frame {
-		display: grid;
-		justify-items: center;
-		gap: 20px;
-		width: 100%;
-	}
-	.stage {
 		width: 100%;
 	}
 	.waiting :global(*) {

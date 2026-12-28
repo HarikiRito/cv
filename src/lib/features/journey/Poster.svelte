@@ -11,13 +11,13 @@
 		const { clientWidth: width, clientHeight: height } = root;
 		if (!width || !height) return;
 		for (const row of rows) row.style.fontSize = '100px';
-		const sizes = rows.map((row) => (100 * width) / (row.offsetWidth - 5));
-		const shrink = Math.min(1, height / sizes.reduce((sum, size) => sum + size * 0.92, 0));
+		const sizes = rows.map((row) => (100 * width) / (row.offsetWidth - 3));
+		const shrink = Math.min(1, height / sizes.reduce((sum, size) => sum + size * 1.11, 0));
 		rows.forEach((row, i) => {
 			const size = (sizes[i] ?? 100) * shrink;
 			row.style.fontSize = `${size}px`;
 			// The font gets wider at some sizes, so measure once more at the real one.
-			const inked = row.offsetWidth - size * 0.05;
+			const inked = row.offsetWidth - size * 0.03;
 			if (inked > width) row.style.fontSize = `${(size * width) / inked}px`;
 		});
 	}
@@ -34,9 +34,9 @@
 		const frame = container.getBoundingClientRect();
 		const em = parseFloat(getComputedStyle(letter).fontSize);
 		return {
-			x: box.left - frame.left + box.width / 2 - 0.0225 * em,
-			y: box.top - frame.top + 0.075 * em,
-			r: 0.088 * em
+			x: box.left - frame.left + box.width / 2 + 0.029 * em,
+			y: box.top - frame.top + 0.13 * em,
+			r: 0.1 * em
 		};
 	}
 
@@ -80,15 +80,15 @@
 	.row {
 		display: flex;
 		width: max-content;
-		padding: 0.03em 0 0.09em;
+		padding-bottom: 0.13em;
 		font-weight: 800;
-		line-height: 0.8;
-		letter-spacing: -0.05em;
+		line-height: 0.98;
+		letter-spacing: -0.03em;
 		white-space: pre;
 	}
 	.spread .row:last-child {
 		align-self: flex-end;
-		margin-right: -0.05em;
+		margin-right: -0.03em;
 	}
 	.letter {
 		position: relative;
@@ -104,7 +104,7 @@
 		height: 20px;
 		margin: -10px;
 		border-radius: 50%;
-		background: var(--color-dot);
+		background: white;
 		transform: scale(0);
 	}
 	.glyph {
@@ -115,11 +115,11 @@
 	.dotted::after {
 		content: '';
 		position: absolute;
-		top: -0.013em;
-		left: calc(50% - 0.0225em);
-		width: 0.176em;
-		height: 0.176em;
-		margin-left: -0.088em;
+		top: 0.03em;
+		left: calc(50% + 0.029em);
+		width: 0.2em;
+		height: 0.2em;
+		margin-left: -0.1em;
 		border-radius: 50%;
 		background: currentColor;
 	}

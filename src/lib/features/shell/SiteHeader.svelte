@@ -35,7 +35,7 @@
 	.home {
 		font-size: 30px;
 		font-weight: 800;
-		letter-spacing: -0.045em;
+		letter-spacing: -0.03em;
 	}
 	span {
 		position: relative;
@@ -43,7 +43,7 @@
 	i {
 		position: absolute;
 		top: 0.15em;
-		left: calc(50% - 0.02em);
+		left: calc(50% + 0.029em);
 		width: 0.22em;
 		height: 0.22em;
 		margin-left: -0.11em;

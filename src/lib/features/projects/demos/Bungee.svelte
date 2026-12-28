@@ -1,51 +1,31 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { clamp } from '#lib/features/journey/motion.js';
 
-	const ledge = 62;
-	let jumper = $state({ y: ledge, angle: 0 });
-	let photo = $state<{ angle: number; great: boolean }>();
-	let airborne = $state(false);
-	let flash = $state(0);
-	let frame = 0;
+	/** Falls with `progress`. The photo is taken at the lowest point. */
+	const { progress }: { progress: number } = $props();
 
+	const ledge = 62;
+	const shot = 0.8;
+	const t = $derived(clamp(progress / shot) * 1.5);
+	const airborne = $derived(progress > 0);
+	const photo = $derived(progress >= shot);
+	const jumper = $derived({
+		y: ledge + (1 - Math.exp(-t * 0.3) * Math.cos(t * 2.1)) * 250,
+		angle: Math.min(180, t * 210) + Math.sin(t * 3) * 16 * clamp(t - 0.8)
+	});
 	const cord = $derived(
-		airborne || photo
+		airborne
 			? `M330 118Q${330 + clamp((640 - jumper.y) * 0.14, 0, 80)} ${(118 + jumper.y) / 2} 322 ${jumper.y}`
 			: ''
 	);
-
-	function jump() {
-		photo = undefined;
-		airborne = true;
-		const startedAt = performance.now();
-		const fall = () => {
-			const t = (performance.now() - startedAt) / 1000;
-			jumper = {
-				y: ledge + (1 - Math.exp(-t * 0.3) * Math.cos(t * 2.1)) * 250,
-				angle: Math.min(180, t * 210) + Math.sin(t * 3) * 16 * clamp(t - 0.8)
-			};
-			frame = requestAnimationFrame(fall);
-		};
-		fall();
-	}
-
-	function shoot() {
-		cancelAnimationFrame(frame);
-		airborne = false;
-		flash++;
-		photo = { angle: jumper.angle, great: jumper.y > 330 };
-	}
-
-	onMount(() => () => cancelAnimationFrame(frame));
 </script>
 
 {#snippet person(angle: number)}
 	<g transform="rotate({angle})">
-		<path d="M-13-6h26l4 40h-34z" fill="#2c1c47" />
+		<path d="M-13-6h26l4 40h-34z" fill="#0a2a6b" />
 		<path
 			d="M-9 34v28M9 34v28M-14 2l-22 22M14 2l22 22"
-			stroke="#14121f"
+			stroke="#0a1430"
 			stroke-width="8"
 			stroke-linecap="round"
 		/>
@@ -56,32 +36,26 @@
 
 <div class="site">
 	<svg viewBox="0 0 640 640" aria-hidden="true">
-		<path d="M270 118h400v26H270z" fill="#2c1c47" />
-		<path d="M390 144l90 96h200v-96z" fill="#7a4b86" />
-		<path d={cord} fill="none" stroke="#14121f" stroke-width="4" />
-		<g
-			transform="translate({airborne || photo ? 322 : 330} {jumper.y -
-				(airborne || photo ? 0 : 6)})"
-		>
+		<path d="M270 118h400v26H270z" fill="#0a2a6b" />
+		<path d="M390 144l90 96h200v-96z" fill="#0d43cc" />
+		<path d={cord} fill="none" stroke="#0a1430" stroke-width="4" />
+		<g transform="translate({airborne ? 322 : 330} {jumper.y - (airborne ? 0 : 6)})">
 			{@render person(jumper.angle)}
 		</g>
 	</svg>
-	{#key flash}
-		<div class={{ flash: flash > 0 }}></div>
-	{/key}
-	<button type="button" class="pill pill-dot" onclick={airborne ? shoot : jump}>
-		{airborne ? 'Take the photo' : photo ? 'Jump again' : 'Jump'}
-	</button>
-	<div class="phone" aria-live="polite">
+	{#if photo}
+		<div class="flash"></div>
+	{/if}
+	<div class="phone">
 		{#if photo}
 			<div class="photo">
-				<svg viewBox="-90 -90 180 180" role="img" aria-label="Your photo of the jump">
-					{@render person(photo.angle)}
+				<svg viewBox="-90 -90 180 180" role="img" aria-label="A photo of the jump">
+					{@render person(jumper.angle)}
 				</svg>
-				<b>{photo.great ? 'Great shot' : 'Caught mid-air'}</b>
+				<b>Got it</b>
 			</div>
 		{:else}
-			<span>{airborne ? 'Ready' : 'No photo yet'}</span>
+			<span>{airborne ? 'Ready' : 'No photo yet'} </span>
 		{/if}
 	</div>
 </div>
@@ -90,17 +64,11 @@
 	.site {
 		position: relative;
 		width: 100%;
-		max-width: 640px;
+		max-width: min(640px, var(--jump, 640px));
 		margin: auto;
 		overflow: hidden;
 		border-radius: 22px;
-		background: linear-gradient(#e6f3f9, #a5d3ea);
-	}
-	button {
-		position: absolute;
-		top: 24px;
-		left: 24px;
-		z-index: 2;
+		background: linear-gradient(#eef6ff, #b5d6ff);
 	}
 	.phone {
 		position: absolute;
@@ -122,7 +90,7 @@
 	}
 	.photo svg {
 		border-radius: 8px;
-		background: #a5d3ea;
+		background: #b5d6ff;
 	}
 	.photo b {
 		display: block;
@@ -149,12 +117,6 @@
 		}
 	}
 	@media (max-width: 480px) {
-		button {
-			top: 12px;
-			left: 12px;
-			padding: 6px 16px;
-			font-size: 15px;
-		}
 		.phone span {
 			font-size: 13px;
 		}

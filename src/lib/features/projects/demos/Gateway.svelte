@@ -36,7 +36,7 @@
 	}
 	.wire {
 		fill: none;
-		stroke: #0000002b;
+		stroke: #0a14302b;
 		stroke-width: 5;
 	}
 	rect {

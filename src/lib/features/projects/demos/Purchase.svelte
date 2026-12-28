@@ -1,5 +1,6 @@
 <script lang="ts">
-	let paid = $state(false);
+	const { progress }: { progress: number } = $props();
+	const paid = $derived(progress > 0.7);
 </script>
 
 <div class="phone">
@@ -14,9 +15,6 @@
 		{/if}
 	</div>
 	<p aria-live="polite">{paid ? 'Unlocked' : 'Locked'}</p>
-	<button type="button" class={['pill', { 'pill-dot': !paid }]} onclick={() => (paid = !paid)}>
-		{paid ? 'Reset' : 'Buy'}
-	</button>
 </div>
 
 <style>
@@ -40,19 +38,19 @@
 	}
 	i {
 		border-radius: 12px;
-		background: #d8d5cc;
+		background: #c5d2e8;
 		transition:
 			background 0.4s 0.7s,
 			transform 0.5s 0.7s cubic-bezier(0.2, 2, 0.4, 1);
 	}
 	.paid i {
-		background: #c9bdf2;
+		background: #b5d6ff;
 	}
 	.paid i:nth-child(2) {
-		background: #ffc83d;
+		background: #6fdca6;
 	}
 	.paid i:nth-child(3) {
-		background: #7cbcd9;
+		background: #8ec0ff;
 	}
 	svg {
 		position: absolute;
@@ -76,7 +74,7 @@
 	.paid .shackle {
 		transform: translateY(-11px);
 	}
-	/* The payment: a dot that flies from the button into the lock. */
+	/* The payment: a dot that flies into the lock. */
 	b {
 		position: absolute;
 		top: calc(50% - 4px);

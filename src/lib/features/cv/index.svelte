@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { jobs } from '#lib/content/career.js';
-	import { education, profile, skills } from '#lib/content/profile.js';
+	import { aiExperience, education, profile, skills } from '#lib/content/profile.js';
 	import { projects, sideProjects } from '#lib/content/projects.js';
 
 	const recentFirst = jobs.toReversed();
-	// Vitex and GTS are already covered under experience.
+	// EpicShot, Vitex and GTS are already covered under experience.
 	const clientProjects = projects.filter(({ slug }) => !jobs.some((job) => job.project === slug));
 </script>
 
@@ -19,13 +19,20 @@
 		<a class="link" href={profile.linkedin}>linkedin.com/in/harikirito</a>
 	</p>
 	<p class="mt-6 max-w-2xl text-xl print:text-base">
-		8+ years building full-stack products in TypeScript, Go and Flutter. I lead and mentor
-		engineering teams, and I've worked with AI coding agents on production software for over 2
-		years.
+		Technical lead with 8+ years in software, and highly proficient in AI: using it, building it and
+		integrating it into any workflow. At EpicShot I lead the apps I build, from the camera to the
+		checkout. At Vitex I lead the people: mentoring, code quality and AI training.
 	</p>
 	<button type="button" class="mt-6 pill print:hidden" onclick={() => print()}>
 		Print or save as PDF
 	</button>
+
+	<h2>AI in any workflow</h2>
+	<ul>
+		{#each aiExperience as { title, body } (title)}
+			<li><b>{title}.</b> {body}</li>
+		{/each}
+	</ul>
 
 	<h2>Skills</h2>
 	<dl class="grid gap-x-8 gap-y-1 sm:grid-cols-[9rem_1fr] print:grid-cols-[8rem_1fr]">
@@ -45,15 +52,6 @@
 					<li>{highlight}</li>
 				{/each}
 			</ul>
-			{#if job.client}
-				<h4 class="mt-4 font-bold">Client: {job.client.name}</h4>
-				<p class="text-soft">{job.client.about}</p>
-				<ul>
-					{#each job.client.highlights as highlight (highlight)}
-						<li>{highlight}</li>
-					{/each}
-				</ul>
-			{/if}
 		</article>
 	{/each}
 
@@ -88,7 +86,7 @@
 		margin: 56px 0 18px;
 		font-size: 34px;
 		font-weight: 800;
-		letter-spacing: -0.04em;
+		letter-spacing: -0.03em;
 	}
 	h3 {
 		font-size: 21px;

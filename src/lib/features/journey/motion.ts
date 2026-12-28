@@ -40,3 +40,41 @@ export const whenVisible =
 		observer.observe(element);
 		return () => observer.disconnect();
 	};
+
+/**
+ * Reports how far the element has travelled through the window: 0 as it comes in at the bottom,
+ * 1 once its middle reaches the upper part.
+ */
+export const scrub = (onprogress: (progress: number) => void) => (element: Element) => {
+	const update = () => {
+		const box = element.getBoundingClientRect();
+		const middle = (box.top + box.height / 2) / innerHeight;
+		onprogress(clamp((0.8 - middle) / 0.4));
+	};
+	update();
+	addEventListener('scroll', update, { passive: true });
+	addEventListener('resize', update);
+	return () => {
+		removeEventListener('scroll', update);
+		removeEventListener('resize', update);
+	};
+};
+
+/** Runs `callback` every time the element comes back on screen after having been fully away. */
+export const whenEntering = (callback: () => void) => (element: Element) => {
+	let away = true;
+	const observer = new IntersectionObserver(
+		(entries) => {
+			for (const { intersectionRatio, isIntersecting } of entries) {
+				if (!isIntersecting) away = true;
+				else if (away && intersectionRatio >= 0.4) {
+					away = false;
+					callback();
+				}
+			}
+		},
+		{ threshold: [0, 0.4] }
+	);
+	observer.observe(element);
+	return () => observer.disconnect();
+};

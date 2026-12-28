@@ -1,18 +1,7 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-
-	const { days, run }: { days: number; run: number } = $props();
+	const { days, progress }: { days: number; progress: number } = $props();
 	const blocks = 7;
-	let day = $state(0);
-
-	onMount(() => {
-		if (run === 0) return;
-		const timer = setInterval(() => {
-			day++;
-			if (day >= days) clearInterval(timer);
-		}, 260);
-		return () => clearInterval(timer);
-	});
+	const day = $derived(Math.round(progress * days));
 </script>
 
 <div class="scene">
@@ -52,9 +41,9 @@
 		background: white;
 	}
 	.phone i {
-		border: 2px dashed #b9b5ab;
+		border: 2px dashed #8a9cc0;
 		border-radius: 8px;
-		background: #efeeea;
+		background: #eef6ff;
 	}
 	.phone i:nth-child(-n + 2),
 	.phone i:last-child {
@@ -66,7 +55,7 @@
 		animation: build 0.45s cubic-bezier(0.2, 1.8, 0.4, 1);
 	}
 	.phone .done:nth-child(2) {
-		background: #7cbcd9;
+		background: #8ec0ff;
 	}
 	.phone .done:last-child {
 		border-radius: 99px;
@@ -80,7 +69,7 @@
 	.day {
 		font-size: clamp(38px, 5vw, 68px);
 		font-weight: 800;
-		letter-spacing: -0.05em;
+		letter-spacing: -0.03em;
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
 	}
@@ -94,7 +83,7 @@
 	.calendar i {
 		aspect-ratio: 1;
 		border-radius: 50%;
-		background: #0000001c;
+		background: #0a14302b;
 	}
 	.calendar .past {
 		background: var(--color-dot);
