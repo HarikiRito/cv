@@ -32,7 +32,7 @@
 	section {
 		position: relative;
 		height: calc(var(--screen) * 2.6);
-		background: var(--color-sky);
+		background: linear-gradient(#ffe9cf, #cdeaff 45%, #a5dcff);
 	}
 	.pin {
 		position: sticky;

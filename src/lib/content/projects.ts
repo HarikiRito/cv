@@ -33,6 +33,8 @@ export interface Milestone {
 export interface Project {
 	slug: string;
 	name: string;
+	/** Background of its card and page header. Dark text has to be readable on it. */
+	color: string;
 	/** One plain sentence: what it is and who it is for. */
 	tagline: string;
 	role: string;
@@ -46,6 +48,7 @@ export const projects: Project[] = [
 	{
 		slug: 'epicshot',
 		name: 'EpicShot',
+		color: '#8fd3fe',
 		tagline:
 			'EpicShot films people while they bungee jump. I build the apps that catch the moment.',
 		role: 'Senior Software Engineer, leading the apps I own',
@@ -134,6 +137,7 @@ export const projects: Project[] = [
 	{
 		slug: 'vitex',
 		name: 'Vitex',
+		color: '#9fe5c0',
 		tagline:
 			'Here I look after people. I build the team, train it, and raise the quality of what it ships.',
 		role: 'Technical Lead',
@@ -181,6 +185,7 @@ export const projects: Project[] = [
 	{
 		slug: 'gts-templates',
 		name: 'GTS Templates',
+		color: '#ffd54f',
 		tagline: 'A head start for every new project in the company.',
 		role: 'Technical Lead',
 		team: 'Team of 8+',
@@ -209,6 +214,7 @@ export const projects: Project[] = [
 	{
 		slug: 'supercar',
 		name: 'Supercars.com',
+		color: '#8ae3dd',
 		tagline: 'A fast website for very fast cars.',
 		role: 'Web Developer',
 		team: 'Team of 8',
@@ -246,6 +252,7 @@ export const projects: Project[] = [
 	{
 		slug: 'sayang',
 		name: 'Sayang',
+		color: '#c3caff',
 		tagline: 'One big system, split into small parts that talk to each other.',
 		role: 'Go Developer',
 		team: 'Team of 10',
@@ -274,6 +281,7 @@ export const projects: Project[] = [
 	{
 		slug: 'v-pro',
 		name: 'V-Pro',
+		color: '#cfec8a',
 		tagline: 'One mobile app, launched in both app stores.',
 		role: 'Technical Lead',
 		team: 'Team of 8',

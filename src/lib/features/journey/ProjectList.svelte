@@ -7,7 +7,11 @@
 	<ul class="list">
 		{#each projects as project (project.slug)}
 			<li>
-				<a href="/projects/{project.slug}" style:view-transition-name="project-{project.slug}">
+				<a
+					href="/projects/{project.slug}"
+					style:--tone={project.color}
+					style:view-transition-name="project-{project.slug}"
+				>
 					<h3>{project.name}</h3>
 					<p>{project.tagline}</p>
 					<span class="path" aria-hidden="true">
@@ -47,6 +51,7 @@
 <style>
 	section {
 		padding: calc(var(--screen) * 0.13) var(--gutter);
+		background: linear-gradient(#fff3d6, #ffd9a8);
 	}
 	h2 {
 		max-width: 900px;
@@ -63,7 +68,8 @@
 		gap: 10px 32px;
 		padding: clamp(24px, 3.4vw, 46px);
 		border-radius: 22px;
-		background: var(--color-blue);
+		background: white;
+		transition: background 0.3s;
 	}
 	.list h3,
 	.now h4 {
@@ -71,6 +77,10 @@
 		font-weight: 800;
 		line-height: 1;
 		letter-spacing: -0.03em;
+	}
+	.list a:hover,
+	.list a:focus-visible {
+		background: var(--tone);
 	}
 	/* A small trail per project: one stop per milestone, and the dot runs it on hover. */
 	.path {
@@ -93,7 +103,7 @@
 		height: 13px;
 		border: 3px solid var(--color-ink);
 		border-radius: 50%;
-		background: var(--color-blue);
+		background: var(--tone);
 	}
 	.path b {
 		position: absolute;
@@ -125,7 +135,7 @@
 		padding: 0 clamp(24px, 3.4vw, 46px);
 		overflow: hidden;
 		border-radius: 22px;
-		background: #a8e6c4;
+		background: white;
 	}
 	.now u {
 		display: block;

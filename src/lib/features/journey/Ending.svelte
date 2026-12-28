@@ -4,9 +4,29 @@
 	import { whenVisible } from './motion.js';
 
 	let seen = $state(false);
+
+	const stars = [
+		[742, 38, 1.6],
+		[846, 96, 2.2],
+		[905, 30, 1.4],
+		[958, 212, 1.6],
+		[1018, 292, 2.2],
+		[1052, 40, 1.6],
+		[1088, 236, 1.4],
+		[1150, 316, 1.8],
+		[1172, 60, 2],
+		[1120, 402, 1.5],
+		[1002, 392, 1.4]
+	];
 </script>
 
 <section id="contact" {@attach whenVisible(() => (seen = true))}>
+	<svg class="night" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+		{#each stars as [x, y, r], i (i)}
+			<circle cx={x} cy={y} {r} style:animation-delay="{i * -0.7}s" />
+		{/each}
+	</svg>
+	<i class="moon"></i>
 	<div class="pitch">
 		<h2>
 			<span>Got a problem?</span> <span>Let's build the solution<i class={{ seen }}></i></span>
@@ -52,7 +72,38 @@
 		min-height: 100svh;
 		padding: clamp(36px, 7svh, 84px) var(--gutter) 24px;
 		overflow: hidden;
-		background: var(--color-blue);
+		position: relative;
+		isolation: isolate;
+		--color-dot: #1fcf7f;
+		background: linear-gradient(#14243f, #35456f 62%, #8d6488);
+		color: white;
+	}
+	.night {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		width: 100%;
+		height: 100%;
+		fill: white;
+	}
+	.night circle {
+		animation: twinkle 4s ease-in-out infinite;
+	}
+	@keyframes twinkle {
+		50% {
+			opacity: 0.25;
+		}
+	}
+	.moon {
+		position: absolute;
+		top: clamp(-20px, 7svh, 84px);
+		right: calc(var(--gutter) + 1vw);
+		z-index: -1;
+		width: clamp(56px, 11vw, 210px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #fff3c4;
+		box-shadow: 0 0 90px #fff3c455;
 	}
 	h2 {
 		font-size: clamp(34px, min(6.8vw, 11.5svh), 136px);
@@ -64,7 +115,7 @@
 		display: block;
 	}
 	/* The dot that ran through the whole page ends here, as the full stop. */
-	i {
+	h2 i {
 		display: inline-block;
 		width: 0.2em;
 		height: 0.2em;
@@ -165,6 +216,13 @@
 		margin-right: auto;
 	}
 	@media (max-width: 760px) {
+		.night {
+			display: none;
+		}
+		.moon {
+			top: -18px;
+			right: -14px;
+		}
 		.ways {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 10px;

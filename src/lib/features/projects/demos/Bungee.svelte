@@ -36,8 +36,11 @@
 
 <div class="site">
 	<svg viewBox="0 0 640 640" aria-hidden="true">
+		<circle cx="150" cy="120" r="54" fill="var(--color-sun)" />
+		<path d="M0 500q160-70 320-20t320-30v190H0z" fill="#9fe5c0" />
+		<path d="M0 580q170-40 340-10t300-20v90H0z" fill="#5fb4e6" />
 		<path d="M270 118h400v26H270z" fill="#24618f" />
-		<path d="M390 144l90 96h200v-96z" fill="#8fd0f7" />
+		<path d="M390 144l90 96h200v-96z" fill="#5f9fc7" />
 		<path d={cord} fill="none" stroke="#0a1430" stroke-width="4" />
 		<g transform="translate({airborne ? 322 : 330} {jumper.y - (airborne ? 0 : 6)})">
 			{@render person(jumper.angle)}

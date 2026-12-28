@@ -21,7 +21,7 @@
 <svelte:window {onscroll} onresize={onscroll} />
 
 <main>
-	<header style:view-transition-name="project-{project.slug}">
+	<header style:background={project.color} style:view-transition-name="project-{project.slug}">
 		<h1 class="display">{project.name}</h1>
 		<p class="tagline">{project.tagline}</p>
 		<dl>
@@ -61,6 +61,7 @@
 	<nav aria-label="More">
 		<a
 			class="next"
+			style:background={next.color}
 			href="/projects/{next.slug}"
 			style:view-transition-name={next === project ? undefined : `project-${next.slug}`}
 		>
@@ -75,7 +76,6 @@
 		margin: 0 12px;
 		padding: clamp(48px, 9vw, 120px) max(22px, calc(var(--gutter) - 12px)) 44px;
 		border-radius: 26px;
-		background: var(--color-blue);
 	}
 	h1 {
 		font-size: clamp(48px, 9vw, 132px);
@@ -172,7 +172,6 @@
 		width: 100%;
 		padding: 40px max(22px, calc(var(--gutter) - 12px));
 		border-radius: 26px;
-		background: var(--color-blue);
 	}
 	.next b {
 		display: block;

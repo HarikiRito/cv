@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import lexend from '@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2?url';
 	import SiteHeader from '#lib/features/shell/SiteHeader.svelte';
 	import { onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
@@ -17,6 +18,10 @@
 		});
 	});
 </script>
+
+<svelte:head>
+	<link rel="preload" as="font" type="font/woff2" href={lexend} crossorigin="anonymous">
+</svelte:head>
 
 {#if page.url.pathname !== '/'}
 	<SiteHeader />

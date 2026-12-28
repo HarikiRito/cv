@@ -3,6 +3,9 @@
 	import { clamp } from './motion.js';
 	import ProductScene from './ProductScene.svelte';
 
+	/** The afternoon turns into evening, one stage at a time. */
+	const tints = ['#ffe0b0', '#ffd3ae', '#efd0e2', '#dccdf0', '#c3caf2'];
+
 	let section: HTMLElement;
 	/** Counts through the stages: 1.5 is halfway through the second one. */
 	let position = $state(0);
@@ -17,7 +20,7 @@
 
 <svelte:window {onscroll} onresize={onscroll} />
 
-<section class="everything" bind:this={section}>
+<section class="everything" bind:this={section} style:background-color={tints[current]}>
 	<div class="pin">
 		<div class="words">
 			<h2 class="display"><span>You bring the idea.</span> <span>I handle the rest.</span></h2>
@@ -38,7 +41,8 @@
 	.everything {
 		position: relative;
 		height: calc(var(--screen) * 6);
-		background: #f1f9ff;
+		background-image: linear-gradient(#ffffff99, transparent 70%);
+		transition: background-color 0.6s;
 	}
 	.pin {
 		position: sticky;

@@ -64,17 +64,17 @@
 <section class="climb" bind:this={section} aria-labelledby="climb-title">
 	<div class="pin">
 		<svg viewBox="{view.left} {-sky} {view.width} {viewHeight}" aria-hidden="true">
-			<circle cx="905" cy="170" r="80" fill="#ffffff" />
+			<circle cx="905" cy="170" r="80" fill="#fff3c4" />
 			<path
 				transform="translate({-60 * scrolled} 0)"
-				fill="#c6e8ff"
+				fill="#b9b4e6"
 				d="M-700 640L-300 500 0 560 250 420 480 520 760 300 1000 420 1200 300 1500 440 2100 330V1100H-700z"
 			/>
 			<path
-				fill="#8fd0f7"
+				fill="#7397d6"
 				d="M-700 800L-300 700 60 664 180 590 330 610 520 480 660 500 860 300 960 330 1080 150 1250 330 1500 420 2100 640V1100H-700z"
 			/>
-			<path fill="#62b6e8" d="M-700 900L0 790 400 640 700 650 1200 520 2100 600V1100H-700z" />
+			<path fill="#2f6f7e" d="M-700 900L0 790 400 640 700 650 1200 520 2100 600V1100H-700z" />
 			<path class="ahead" d={trailPath} />
 			<path
 				class="casing"
@@ -139,7 +139,7 @@
 	.climb {
 		position: relative;
 		height: calc(var(--screen) * 4);
-		background: #e0f3ff;
+		background: linear-gradient(#a3d6fb, #e9e4f4 38%, #ffe6c6 66%, #ffd3a3);
 	}
 	.pin {
 		position: sticky;
@@ -183,9 +183,6 @@
 	}
 	.camp text {
 		fill: var(--color-ink);
-		stroke: #e0f3ff;
-		stroke-width: 5px;
-		paint-order: stroke;
 		font-size: 20px;
 		font-weight: 700;
 	}
@@ -214,7 +211,7 @@
 		bottom: 34px;
 		width: min(460px, 88vw);
 		min-height: 150px;
-		color: var(--color-ink);
+		color: white;
 	}
 	h3 {
 		font-size: 25px;
