@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { jobs } from './career.js';
-import { findProject, projects } from './projects.js';
+import { needs } from './profile.js';
+import { findProject, milestoneId, projects } from './projects.js';
 
 describe('projects', () => {
 	it('gives every project a unique, URL-safe slug and at least one milestone', () => {
@@ -17,5 +18,16 @@ describe('projects', () => {
 			if (project) expect(findProject(project)?.slug).toBe(project);
 		}
 		expect(findProject('missing')).toBeUndefined();
+	});
+
+	it('resolves every project and milestone an answer links to', () => {
+		const targets = needs.flatMap(({ answer }) => (answer ? [answer.link.href] : []));
+		expect(targets.length).toBeGreaterThan(0);
+		for (const target of targets) {
+			const [path = '', hash] = target.split('#');
+			const project = findProject(path.replace('/projects/', ''));
+			expect(project).toBeDefined();
+			if (hash) expect(project?.milestones.map(({ title }) => milestoneId(title))).toContain(hash);
+		}
 	});
 });

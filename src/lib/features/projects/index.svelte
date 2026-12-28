@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { projects, type Project } from '#lib/content/projects.js';
 	import { profile } from '#lib/content/profile.js';
+	import { milestoneId, type Project, projects } from '#lib/content/projects.js';
 	import { clamp } from '#lib/features/journey/motion.js';
 	import MilestoneDemo from './MilestoneDemo.svelte';
 
@@ -46,7 +46,7 @@
 			{#if milestone.chapter && milestone.chapter !== project.milestones[i - 1]?.chapter}
 				<li class="chapter"><h2>{milestone.chapter}</h2></li>
 			{/if}
-			<li class="milestone">
+			<li class="milestone" id={milestoneId(milestone.title)}>
 				<div class="text">
 					<h3>{milestone.title}</h3>
 					<p>{milestone.body}</p>

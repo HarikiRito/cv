@@ -6,4 +6,6 @@
 </script>
 
 <Seo title="{data.project.name}, by Hariki" description={data.project.tagline} />
-{#key data.project.slug}<Project project={data.project} />{/key}
+{#key data.project.slug}
+	<Project project={data.project} />
+{/key}

@@ -13,7 +13,7 @@
 	<div>
 		<a class="pill pill-dot" href="mailto:{profile.email}">{profile.email}</a>
 		<nav aria-label="Links">
-			<button class="link" onclick={onreplay}>Play it again</button>
+			<button type="button" class="link" onclick={onreplay}>Play it again</button>
 			<a class="link" href="/cv">Full CV</a>
 			<a class="link" href="/blog">Blog</a>
 			<a class="link" href={profile.github}>GitHub</a>

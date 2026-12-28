@@ -5,14 +5,16 @@
 <div class="phone">
 	<div class={['content', { paid }]} aria-hidden="true">
 		<i></i><i></i><i></i><i></i>
-		<svg viewBox="0 0 60 70">
+		<svg viewBox="0 0 60 70" aria-hidden="true">
 			<path class="shackle" d="M16 34V22a14 14 0 0 1 28 0v12" />
 			<rect x="6" y="32" width="48" height="36" rx="9" fill="var(--color-ink)" />
 		</svg>
-		{#if paid}<b></b>{/if}
+		{#if paid}
+			<b></b>
+		{/if}
 	</div>
 	<p aria-live="polite">{paid ? 'Unlocked' : 'Locked'}</p>
-	<button class={['pill', { 'pill-dot': !paid }]} onclick={() => (paid = !paid)}>
+	<button type="button" class={['pill', { 'pill-dot': !paid }]} onclick={() => (paid = !paid)}>
 		{paid ? 'Reset' : 'Buy'}
 	</button>
 </div>

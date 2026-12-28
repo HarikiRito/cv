@@ -8,8 +8,8 @@ Needs Bun 1.5 and Node 24.
 
 ```sh
 bun install
-bun run dev      # http://localhost:5173
-bun run lint     # lint:fix to repair
+bun run dev      # http://localhost:5174
+bun run lint     # Biome and Oxlint, lint:fix to repair
 bun run check
 bun run test
 bun run build    # static files in build/
@@ -19,9 +19,9 @@ bun run build    # static files in build/
 
 | What | Where |
 | --- | --- |
-| Name, email, services | `src/lib/content/profile.ts` |
+| Name, email, introduction, "What do you need?" | `src/lib/content/profile.ts` |
 | Jobs (the climb and the CV) | `src/lib/content/career.ts` |
-| Projects and their milestones | `src/lib/content/projects.ts` |
+| Projects, their milestones and what I am working on | `src/lib/content/projects.ts` |
 | Blog posts | `src/posts/*.md`, the file name is the URL |
 | Animated demos | `src/lib/features/projects/demos/` |
 

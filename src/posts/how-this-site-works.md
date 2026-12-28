@@ -4,7 +4,7 @@ date: 2026-12-28
 summary: One dot, a few milestones, and no server.
 ---
 
-I wanted a CV that people play with instead of read. So the dot on the last "i" in my name became the main character. It bounces the name into place, climbs through my jobs, jumps off a ledge and runs through each project.
+I wanted a CV that people play with instead of read. So the dot on the last "i" in my name became the main character. It lands on my name, climbs through my jobs, jumps off a ledge and runs through each project.
 
 ## Every project is a set of milestones
 

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { prefersStill } from '#lib/features/journey/motion.js';
 
 	const { days, run }: { days: number; run: number } = $props();
 	const blocks = 7;
@@ -8,10 +7,6 @@
 
 	onMount(() => {
 		if (run === 0) return;
-		if (prefersStill()) {
-			day = days;
-			return;
-		}
 		const timer = setInterval(() => {
 			day++;
 			if (day >= days) clearInterval(timer);
@@ -29,7 +24,9 @@
 	<div>
 		<p class="day">Day {day}</p>
 		<div class="calendar" aria-hidden="true">
-			{#each { length: days } as _, i (i)}<i class={{ past: i < day }}></i>{/each}
+			{#each { length: days } as _, i (i)}
+				<i class={{ past: i < day }}></i>
+			{/each}
 		</div>
 	</div>
 </div>

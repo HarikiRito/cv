@@ -13,10 +13,14 @@
 <div class="scene">
 	<div class="belts" aria-hidden="true">
 		<div class="half before">
-			{#each items as i (i)}<i style:--i={i}></i>{/each}
+			{#each items as i (i)}
+				<i style:--i={i}></i>
+			{/each}
 		</div>
 		<div class="half after">
-			{#each items as i (i)}<i style:--i={i}></i>{/each}
+			{#each items as i (i)}
+				<i style:--i={i}></i>
+			{/each}
 		</div>
 		<div class="belt"></div>
 		<div class="machine"><b></b></div>

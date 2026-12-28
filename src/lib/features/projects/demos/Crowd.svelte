@@ -45,14 +45,18 @@
 		onpointerdown={sweep}
 		role="presentation"
 	>
-		{#each { length: total } as _, i (i)}<i class={{ lit: lit.includes(i) }}></i>{/each}
+		{#each { length: total } as _, i (i)}
+			<i class={{ lit: lit.includes(i) }}></i>
+		{/each}
 	</div>
 	<div class="side">
 		<p aria-live="polite">
 			<b>{lit.length}{unit.startsWith('%') ? '%' : ''}</b>
 			{unit.replace('% ', '')}
 		</p>
-		<button class="pill" onclick={next}>{lit.length >= goal ? 'Start over' : action}</button>
+		<button type="button" class="pill" onclick={next}>
+			{lit.length >= goal ? 'Start over' : action}
+		</button>
 	</div>
 </div>
 

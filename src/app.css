@@ -1,6 +1,6 @@
-@import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque/opsz.css";
-@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
 
 @theme {
 	--color-paper: #fbfaf7;
@@ -9,8 +9,8 @@
 	--color-line: #dcd9d0;
 	--color-dot: #ff4b2b;
 	--color-night: #2c1c47;
-	--font-sans: "Bricolage Grotesque Variable", sans-serif;
-	--font-mono: "JetBrains Mono Variable", monospace;
+	--font-sans: 'Bricolage Grotesque Variable', sans-serif;
+	--font-mono: 'JetBrains Mono Variable', monospace;
 }
 
 :root {
@@ -66,17 +66,4 @@
 @utility link {
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after,
-	::view-transition-group(*),
-	::view-transition-old(*),
-	::view-transition-new(*) {
-		animation-duration: 0.01ms !important;
-		animation-delay: 0s !important;
-		transition: none !important;
-	}
 }

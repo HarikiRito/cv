@@ -7,8 +7,6 @@ export interface Spot {
 
 export const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, value));
 
-export const prefersStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /** Calls `frame` with progress 0 to 1 until `ms` has passed. Rejects when the signal aborts. */
 export function animate(ms: number, signal: AbortSignal, frame: (progress: number) => void) {
 	return new Promise<void>((resolve, reject) => {

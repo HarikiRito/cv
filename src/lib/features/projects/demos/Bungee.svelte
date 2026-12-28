@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { clamp, prefersStill } from '#lib/features/journey/motion.js';
+	import { clamp } from '#lib/features/journey/motion.js';
 
 	const ledge = 62;
 	let jumper = $state({ y: ledge, angle: 0 });
@@ -19,14 +19,13 @@
 		photo = undefined;
 		airborne = true;
 		const startedAt = performance.now();
-		const still = prefersStill();
 		const fall = () => {
-			const t = still ? 1.4 : (performance.now() - startedAt) / 1000;
+			const t = (performance.now() - startedAt) / 1000;
 			jumper = {
 				y: ledge + (1 - Math.exp(-t * 0.3) * Math.cos(t * 2.1)) * 250,
 				angle: Math.min(180, t * 210) + Math.sin(t * 3) * 16 * clamp(t - 0.8)
 			};
-			if (!still) frame = requestAnimationFrame(fall);
+			frame = requestAnimationFrame(fall);
 		};
 		fall();
 	}
@@ -67,8 +66,10 @@
 			{@render person(jumper.angle)}
 		</g>
 	</svg>
-	{#key flash}<div class={{ flash: flash > 0 }}></div>{/key}
-	<button class="pill pill-dot" onclick={airborne ? shoot : jump}>
+	{#key flash}
+		<div class={{ flash: flash > 0 }}></div>
+	{/key}
+	<button type="button" class="pill pill-dot" onclick={airborne ? shoot : jump}>
 		{airborne ? 'Take the photo' : photo ? 'Jump again' : 'Jump'}
 	</button>
 	<div class="phone" aria-live="polite">

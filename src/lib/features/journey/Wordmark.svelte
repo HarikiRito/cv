@@ -1,13 +1,10 @@
 <script lang="ts">
 	interface Props {
-		/** Which letters have popped up. The intro raises them one by one. */
-		risen?: boolean[];
-		firstDot?: boolean;
 		lastDot?: boolean;
 		/** Drops the last dot in from above. */
 		dropping?: boolean;
 	}
-	const { risen, firstDot = true, lastDot = true, dropping = false }: Props = $props();
+	const { lastDot = true, dropping = false }: Props = $props();
 
 	// Dotless ı, because the dots are drawn separately: the last one is the star of the site.
 	const letters = ['H', 'a', 'r', 'ı', 'k', 'ı'];
@@ -35,10 +32,14 @@
 
 <div class="wordmark" role="img" aria-label="Hariki" bind:this={root}>
 	{#each letters as letter, index (index)}
-		<span class={{ down: risen && !risen[index] }} bind:this={elements[index]}>
+		<span bind:this={elements[index]}>
 			{letter}
-			{#if index === 3 && firstDot}<i class="dot ink"></i>{/if}
-			{#if index === 5 && lastDot}<i class={['dot', { dropping }]}></i>{/if}
+			{#if index === 3}
+				<i class="dot ink"></i>
+			{/if}
+			{#if index === 5 && lastDot}
+				<i class={['dot', { dropping }]}></i>
+			{/if}
 		</span>
 	{/each}
 </div>
@@ -56,12 +57,6 @@
 	span {
 		position: relative;
 		display: block;
-		transform-origin: 50% 84%;
-		transition: transform 0.55s cubic-bezier(0.2, 2.1, 0.4, 1);
-	}
-	.down {
-		transform: scaleY(0);
-		visibility: hidden;
 	}
 	.dot {
 		position: absolute;

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { projects, sideProjects } from '#lib/content/projects.js';
+	import { projects, sideProjects, workingOn } from '#lib/content/projects.js';
 </script>
 
 <section id="projects">
@@ -15,7 +15,9 @@
 					<h3>{project.name}</h3>
 					<p>{project.tagline}</p>
 					<span class="path" aria-hidden="true">
-						{#each project.milestones as milestone (milestone.title)}<i></i>{/each}
+						{#each project.milestones as milestone (milestone.title)}
+							<i></i>
+						{/each}
 						<b></b>
 					</span>
 					<span class="count">{project.milestones.length} milestones</span>
@@ -23,13 +25,23 @@
 			</li>
 		{/each}
 	</ul>
+	<h3 class="also">What I'm working on</h3>
+	<a class="now" href={workingOn.href}>
+		<h4>{workingOn.name}</h4>
+		<p>{workingOn.body} <u>{workingOn.site}</u></p>
+		<img src="/manhi-cat.png" alt="" width="190" height="190" loading="lazy">
+	</a>
 	<h3 class="also">Also mine</h3>
 	<ul class="side">
 		{#each sideProjects as side (side.name)}
 			<li>
-				{#if side.href}<a class="link" href={side.href}>{side.name}</a>{:else}<b>
+				{#if side.href}
+					<a class="link" href={side.href}>{side.name}</a>
+				{:else}
+					<b>
 						{side.name}
-					</b>{/if}
+					</b>
+				{/if}
 				<p>{side.body}</p>
 			</li>
 		{/each}
@@ -57,7 +69,8 @@
 		border-radius: 22px;
 		background: var(--color);
 	}
-	.list h3 {
+	.list h3,
+	.now h4 {
 		font-size: clamp(30px, 4.2vw, 60px);
 		font-weight: 800;
 		line-height: 1;
@@ -105,6 +118,35 @@
 		font-size: 16px;
 		font-weight: 600;
 	}
+	.now {
+		display: grid;
+		grid-template-columns: 1.1fr 1fr 220px;
+		align-items: center;
+		gap: 10px 32px;
+		min-height: 200px;
+		margin-top: 18px;
+		padding: 0 clamp(24px, 3.4vw, 46px);
+		overflow: hidden;
+		border-radius: 22px;
+		background: #1a7a63;
+		color: white;
+	}
+	.now u {
+		display: block;
+		margin-top: 8px;
+		font-weight: 700;
+		text-underline-offset: 0.2em;
+	}
+	.now img {
+		align-self: end;
+		justify-self: end;
+		margin-bottom: -26px;
+		transition: transform 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+	}
+	.now:hover img,
+	.now:focus-visible img {
+		transform: translateY(-22px);
+	}
 	.also {
 		margin-top: 72px;
 		font-size: 25px;
@@ -125,6 +167,14 @@
 	@media (max-width: 860px) {
 		.list a {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		.now {
+			grid-template-columns: minmax(0, 1fr);
+			padding-top: 28px;
+		}
+		.now img {
+			width: 140px;
+			height: 140px;
 		}
 		.path {
 			max-width: 220px;

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { jobs, type JobId } from '#lib/content/career.js';
-	import { clamp, prefersStill } from './motion.js';
+	import { type JobId, jobs } from '#lib/content/career.js';
+	import { clamp } from './motion.js';
 	import { screen } from './screen.svelte.js';
 	import { campAt, camps, pointOnTrail, trailLength, trailPath } from './trail.js';
 
@@ -59,7 +59,7 @@
 	const climbTo = (at: number) =>
 		scrollTo({
 			top: section.offsetTop + travel() * (at * arrival + 0.002),
-			behavior: prefersStill() ? 'instant' : 'smooth'
+			behavior: 'smooth'
 		});
 
 	$effect(onscroll);
@@ -106,6 +106,7 @@
 				{#each camps as camp (camp.job)}
 					<li>
 						<button
+							type="button"
 							aria-current={job?.id === camp.job ? 'step' : undefined}
 							onclick={() => climbTo(camp.at)}
 						>

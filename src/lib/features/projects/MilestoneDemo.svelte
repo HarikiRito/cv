@@ -27,7 +27,9 @@
 	<Purchase />
 {:else if demo.kind === 'rebuild'}
 	<DemoFrame action="Rebuild it again">
-		{#snippet children(run)}<Rebuild days={demo.days} {run} />{/snippet}
+		{#snippet children(run)}
+			<Rebuild days={demo.days} {run} />
+		{/snippet}
 	</DemoFrame>
 {:else if demo.kind === 'conveyor'}
 	<DemoFrame>
