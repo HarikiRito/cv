@@ -11,7 +11,7 @@
 	/** 0 to 1 while `position` moves between two points. */
 	const between = (from: number, to: number) => clamp((position - from) / (to - from));
 	const sorted = $derived(position > 0.35);
-	const polish = $derived(between(1.3, 1.8));
+	const polish = $derived(between(1.05, 1.6));
 
 	const ideas = [
 		{ text: 'Pick a time', first: true, x: 2, y: 9, turn: -8 },
@@ -60,30 +60,7 @@
 		</div>
 
 		<div class="phone">
-			<div class="screen ugly">
-				<u>WELCOME TO SURF SCHOOL!!!</u>
-				<em>*** Best price ***</em>
-				<table>
-					<tbody>
-						<tr>
-							<td>Date</td>
-							<td>dd/mm/yy</td>
-						</tr>
-						<tr>
-							<td>Time</td>
-							<td>-- select --</td>
-						</tr>
-						<tr>
-							<td>Code</td>
-							<td></td>
-						</tr>
-					</tbody>
-				</table>
-				<strong>Error: invalid date</strong>
-				<div><s>RESET</s><s>SUBMIT</s><s>CANCEL</s></div>
-				<small>Click here for prices, click here for terms, click here if it does not work</small>
-			</div>
-			<div class="screen good" style:clip-path="inset(0 {100 - polish * 100}% 0 0)">
+			<div class="screen good" style:--polish={polish}>
 				<svg viewBox="0 0 230 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 					<rect width="230" height="150" fill="#a9dcfd" />
 					<circle cx="172" cy="52" r="22" fill="#ffd54f" />
@@ -102,11 +79,6 @@
 					<b class="book">Book for $35</b>
 				</div>
 			</div>
-			<i
-				class="wipe"
-				style:left="{polish * 100}%"
-				style:opacity={stage === 1 && polish < 1 ? 1 : 0}
-			></i>
 		</div>
 
 		<div class="tasks">
@@ -306,84 +278,27 @@
 		background: var(--color-dot);
 		text-align: center;
 	}
-	/* Bad on purpose. */
-	.ugly {
-		padding: calc(var(--u) * 2.4) calc(var(--u) * 0.8);
-		background: #d6d3c4;
-		font-family: 'Times New Roman', serif;
-		font-size: calc(var(--u) * 1.8);
-		line-height: 1.15;
-		color: #222;
+	/* The screen comes together piece by piece. */
+	.good svg,
+	.details > * {
+		--show: clamp(0, var(--polish) * 6 - var(--turn), 1);
+		opacity: var(--show);
+		transform: translateY(calc((1 - var(--show)) * var(--u) * 3));
 	}
-	.ugly u {
-		display: block;
-		background: #ffee58;
-		color: #c4007a;
-		font-size: calc(var(--u) * 2.5);
-		font-weight: 700;
-		text-align: center;
+	.good svg {
+		--turn: 0;
 	}
-	.ugly em {
-		display: block;
-		margin: calc(var(--u) * 1) 0 calc(var(--u) * 1) calc(var(--u) * 6);
-		color: #007c80;
+	.details > :nth-child(-n + 2) {
+		--turn: 1;
 	}
-	.ugly table {
-		width: 92%;
-		border-collapse: separate;
-		border-spacing: calc(var(--u) * 0.3);
+	.days {
+		--turn: 2.5;
 	}
-	.ugly td {
-		height: calc(var(--u) * 3.4);
-		padding: 0 calc(var(--u) * 0.5);
-		border: 2px inset #999;
+	.times {
+		--turn: 3.5;
 	}
-	.ugly td:last-child {
-		background: white;
-	}
-	.ugly strong {
-		display: block;
-		margin: calc(var(--u) * 1.4) 0;
-		color: #c40000;
-	}
-	.ugly s {
-		display: inline-block;
-		margin: 0 calc(var(--u) * 0.3) calc(var(--u) * 0.6) 0;
-		padding: calc(var(--u) * 0.5);
-		border: 2px outset #eee;
-		background: #bbb;
-		font-family: Arial, sans-serif;
-		font-size: calc(var(--u) * 1.5);
-		text-decoration: none;
-	}
-	.ugly small {
-		display: block;
-		margin-top: calc(var(--u) * 1.4);
-		color: #0000d8;
-		font-size: calc(var(--u) * 1.6);
-		text-decoration: underline;
-	}
-	.wipe {
-		position: absolute;
-		inset: calc(var(--u) * -2) auto calc(var(--u) * -2) 0;
-		width: calc(var(--u) * 0.5);
-		margin-left: calc(var(--u) * -0.25);
-		border-radius: 9px;
-		background: var(--color-dot);
-		transition: opacity 0.25s;
-	}
-	.wipe::after {
-		content: '';
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		width: calc(var(--u) * 4);
-		height: calc(var(--u) * 4);
-		margin: calc(var(--u) * -2);
-		border: calc(var(--u) * 0.7) solid white;
-		border-radius: 50%;
-		background: var(--color-dot);
-		box-shadow: 0 2px 12px #24618f40;
+	.details > .book {
+		--turn: 5;
 	}
 
 	/* Build */

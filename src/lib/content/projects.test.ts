@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { jobs } from './career.js';
-import { aiSkills, needs } from './profile.js';
+import { aiSkills } from './profile.js';
 import { findProject, milestoneId, projects } from './projects.js';
 
 describe('projects', () => {
@@ -21,10 +21,9 @@ describe('projects', () => {
 	});
 
 	it('resolves every project and milestone the home page links to', () => {
-		const targets = [
-			...needs.flatMap(({ answer }) => (answer ? [answer.link.href] : [])),
-			...aiSkills.flatMap(({ proof }) => proof.map(({ href }) => href))
-		].filter((href) => href.startsWith('/'));
+		const targets = aiSkills
+			.flatMap(({ proof }) => proof.map(({ href }) => href))
+			.filter((href) => href.startsWith('/'));
 		expect(targets.length).toBeGreaterThan(0);
 		for (const target of targets) {
 			const [path = '', hash] = target.split('#');

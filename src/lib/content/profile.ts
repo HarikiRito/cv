@@ -10,18 +10,20 @@ export const profile = {
 		'Hariki (Nghiêm Xuân Hậu) is a technical lead in Hanoi who builds web, mobile and backend products with AI agents.'
 };
 
-/** The quick introduction next to the name. */
-export const expertise = [
-	'Technical lead with 8+ years in software',
-	'Web, mobile and backend, idea to launch',
-	'AI used, built and fitted into any workflow',
-	'Teams trained to work with AI agents'
-];
+/** The quick introduction under the name. */
+export const introduction =
+	'Technical lead with 8+ years in software. I\u00a0build web, mobile and backend products, and fit AI into any workflow.';
+
+/** Something I made, played next to an answer. */
+export interface Proof {
+	demo: 'rebuild' | 'review';
+	caption: string;
+}
 
 export interface Need {
 	label: string;
 	/** Without an answer, the choice scrolls on to the story. */
-	answer?: { title: string; body: string; link: { href: string; label: string } };
+	answer?: { title: string; body: string; proof: Proof };
 }
 
 /** What a visitor can pick under "What do you need?". */
@@ -31,10 +33,7 @@ export const needs: Need[] = [
 		answer: {
 			title: 'From first idea to launch.',
 			body: 'Web, mobile and backend. AI agents write alongside me, and tests decide what ships.',
-			link: {
-				href: '/projects/epicshot#a-whole-app-rebuilt-in-2-weeks',
-				label: 'See an app rebuilt in 2 weeks'
-			}
+			proof: { demo: 'rebuild', caption: 'An app I rebuilt in 2 weeks' }
 		}
 	},
 	{
@@ -42,18 +41,7 @@ export const needs: Need[] = [
 		answer: {
 			title: "Let's give agents real work.",
 			body: 'I set up coding agents in your codebase, with checks around them so you can trust the result.',
-			link: {
-				href: '/projects/epicshot#an-ai-that-reviews-code',
-				label: 'See an AI that reviews code'
-			}
-		}
-	},
-	{
-		label: 'Training for my team',
-		answer: {
-			title: 'Your team, building with AI.',
-			body: 'My workshops took one company from 5% to 80% AI use.',
-			link: { href: '/projects/vitex#from-5-to-80-using-ai', label: 'See how that went' }
+			proof: { demo: 'review', caption: 'An AI reviewer I helped build' }
 		}
 	},
 	{ label: 'Just looking around' }
@@ -124,7 +112,7 @@ export const aiSkills: AiSkill[] = [
 	},
 	{
 		title: 'I fit it into your work',
-		body: 'I find the slow steps in how a team works, put AI there, and train people to trust it.',
+		body: 'I find the slow steps in how a team works, put AI there, and add checks so you can trust it.',
 		proof: [
 			{
 				label: 'From 5% to 80% using AI',
@@ -157,8 +145,7 @@ export const aiExperience = [
 export const skills = [
 	{
 		title: 'AI',
-		items:
-			'Coding agents, agent tooling, AI code review, AI in products, workflow integration, team training'
+		items: 'Coding agents, agent tooling, AI code review, AI in products, workflow integration'
 	},
 	{ title: 'Languages', items: 'TypeScript, Go, Dart, C#' },
 	{ title: 'Frontend', items: 'React, React Native, SvelteKit, Next.js, Flutter' },

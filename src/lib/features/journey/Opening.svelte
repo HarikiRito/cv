@@ -4,16 +4,31 @@
 	// The intro plays once per visit. Coming back from another page shows the finished screen.
 	let played = false;
 
-	const popEasing = 'cubic-bezier(.2,1.7,.4,1)';
-	const wipeEasing = 'cubic-bezier(.7,0,.2,1)';
+	const riseEasing = 'cubic-bezier(.16,1,.3,1)';
+
+	const statements: { id: Scene; lines: string[] }[] = [
+		{ id: 'years', lines: ['8+ years of', 'building software.'] },
+		{ id: 'ai', lines: ['With AI since', 'the early days.'] },
+		{ id: 'built', lines: ['Built fast.', 'Built to last.'] }
+	];
+
+	/** How bright the morning is in each scene. */
+	const lights: Record<Scene, number> = { greeting: 0, years: 0.2, ai: 0.38, built: 0.56, done: 1 };
 </script>
 
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { expertise, needs, profile } from '#lib/content/profile.js';
+	import {
+		introduction,
+		needs,
+		type Proof as ProofContent,
+		profile
+	} from '#lib/content/profile.js';
+	import Dawn from './Dawn.svelte';
 	import { emailLink } from './email.js';
+	import Forest from './Forest.svelte';
 	import { animate, clamp, type Spot } from './motion.js';
-	import Poster from './Poster.svelte';
+	import Proof from './Proof.svelte';
 	import Wordmark from './Wordmark.svelte';
 
 	/** `landing` is where the dot meets the mountain trail, in page coordinates. */
@@ -23,31 +38,22 @@
 		title: string;
 		body: string;
 		email: string;
-		link?: { href: string; label: string };
+		proof?: ProofContent;
 	}
 
 	let scene = $state<Scene>('greeting');
-	/** The scene being covered by the current one. */
-	let under = $state<Scene>();
-	let tall = $state(false);
 	let aimed = $state<number>();
 	let answer = $state<Answer>();
 	let message = $state('');
 	let caret = $state<{ x: number; y: number; size: number; still: boolean }>();
 	let dotHidden = $state(false);
+	let falling = $state(false);
 
 	let hero: HTMLElement;
 	let dotElement: HTMLElement;
-	let intro: HTMLElement;
-	let name: HTMLElement;
-	let list: HTMLElement;
 	let options: HTMLElement;
 	let panel = $state<HTMLElement>();
 	let wordmark: Wordmark;
-	let greeting: Poster;
-	let years: Poster;
-	let ai: Poster;
-	let built: Poster;
 	const sections: Partial<Record<Scene, HTMLElement>> = $state({});
 
 	let dot: Spot = { x: 0, y: -100, r: 20 };
@@ -55,7 +61,7 @@
 	let move = new AbortController();
 	let leaving: ReturnType<typeof setTimeout> | undefined;
 
-	const shown = (candidate: Scene) => scene === candidate || under === candidate;
+	const glyphs = () => [...(sections.greeting?.querySelectorAll<HTMLElement>('.glyph') ?? [])];
 	const home = () => wordmark.above(5, hero);
 	const choice = (index: number) => options.querySelectorAll('button')[index];
 	const pause = (ms: number) => animate(ms, run.signal, () => undefined);
@@ -92,49 +98,38 @@
 		}).finished;
 	}
 
-	const enter = (element: Element, from: string, duration: number, delay: number, easing: string) =>
-		element.animate([{ transform: from }, { transform: 'none' }], {
-			duration,
-			delay,
-			easing,
-			fill: 'backwards'
-		});
-
-	/** Moves on to the next scene and returns its layer. */
-	async function cut(to: Scene) {
-		under = scene;
-		scene = to;
+	/** Fades the current statement out and raises the next one, line by line. */
+	async function say(next: Scene) {
+		const fade = { duration: 260, easing: 'ease-in', fill: 'forwards' } as const;
+		const old = [sections[scene], dotElement].map((element) =>
+			element?.animate({ opacity: 0 }, fade)
+		);
+		await pause(280);
+		dotHidden = true;
+		scene = next;
+		for (const animation of old) animation?.cancel();
 		await tick();
-		const layer = sections[to];
-		if (!layer) throw new Error(`No layer for ${to}`);
-		return layer;
+		sections[next]?.querySelectorAll('.line > span').forEach((line, i) => {
+			line.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], {
+				duration: 900,
+				delay: 80 + i * 130,
+				easing: riseEasing,
+				fill: 'backwards'
+			});
+		});
 	}
 
 	const ignoreAbort = (error: unknown) => {
 		if (!(error instanceof DOMException && error.name === 'AbortError')) throw error;
 	};
 
-	function fitName() {
-		const width = intro.clientWidth;
-		const room = intro.clientHeight - list.offsetHeight - 16;
-		const set = (size: number) => {
-			intro.style.setProperty('--wordmark', `${size}px`);
-		};
-		set(100);
-		const size = Math.max(60, Math.min((100 * width) / (name.offsetWidth - 3), room));
-		set(size);
-		const inked = name.offsetWidth - size * 0.03;
-		if (inked > width) set((size * width) / inked);
-	}
-
 	function stop() {
 		run.abort();
 		move.abort();
 		clearTimeout(leaving);
 		for (const animation of hero.getAnimations({ subtree: true })) animation.cancel();
-		for (const glyph of greeting.glyphs()) glyph.style.visibility = '';
+		for (const glyph of glyphs()) glyph.style.visibility = '';
 		caret = undefined;
-		under = undefined;
 		dotHidden = false;
 		aimed = undefined;
 		answer = undefined;
@@ -147,8 +142,22 @@
 		follow();
 	}
 
+	/** Where the missing dot of the greeting's last letter goes. */
+	function greetingDot(): Spot {
+		const letter = glyphs().at(-1);
+		if (!letter) throw new Error('The greeting has no letters');
+		const box = letter.getBoundingClientRect();
+		const frame = hero.getBoundingClientRect();
+		const em = parseFloat(getComputedStyle(letter).fontSize);
+		return {
+			x: box.left - frame.left + box.width / 2 + 0.029 * em,
+			y: box.top - frame.top + 0.14 * em,
+			r: 0.1 * em
+		};
+	}
+
 	async function typeGreeting() {
-		const glyphs = greeting.glyphs();
+		const typed = glyphs();
 		const point = (glyph: HTMLElement, after: boolean, still = false) => {
 			const box = glyph.getBoundingClientRect();
 			const frame = hero.getBoundingClientRect();
@@ -160,10 +169,10 @@
 				still
 			};
 		};
-		for (const glyph of glyphs) glyph.style.visibility = 'hidden';
-		if (glyphs[0]) point(glyphs[0], false, true);
+		for (const glyph of typed) glyph.style.visibility = 'hidden';
+		if (typed[0]) point(typed[0], false, true);
 		await pause(550);
-		for (const glyph of glyphs) {
+		for (const glyph of typed) {
 			glyph.style.visibility = '';
 			point(glyph, true);
 			await pause(glyph.textContent === ',' ? 260 : glyph.textContent === ' ' ? 60 : 105);
@@ -183,95 +192,34 @@
 			await tick();
 			await pause(50);
 			await typeGreeting();
-			const height = hero.offsetHeight;
-			const spot = greeting.lastDot(hero);
+			const spot = greetingDot();
 			dot = { ...spot, y: -spot.r * 2 };
-			await hop(spot, 260, 0, run.signal);
-			await hop(spot, 300, height * 0.07, run.signal);
+			await hop(spot, 300, 0, run.signal);
+			await hop(spot, 280, spot.r * 2.4, run.signal);
 			await pause(1300);
 
-			const opened = circle(await cut('years'), true, 340);
-			dotHidden = true;
-			years.rows().forEach((row, i) => {
-				enter(row, 'translateY(130%)', 420, 120 + i * 400, 'cubic-bezier(.2,.9,.2,1)');
-				row.animate([{ opacity: 0 }, { opacity: 1 }], {
-					duration: 160,
-					delay: 120 + i * 400,
-					fill: 'backwards'
-				});
-			});
-			await opened;
-			await pause(2100);
+			await say('years');
+			await pause(2500);
+			await say('ai');
+			await pause(2600);
+			await say('built');
+			await pause(2500);
 
-			(await cut('ai')).animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0)' }], {
-				duration: 260,
-				easing: wipeEasing
-			});
-			// One dot per letter: they fly in like a team of agents and each builds its part.
-			const width = hero.offsetWidth;
-			ai.letters().forEach((letter, i) => {
-				if (letter.textContent.trim() === '') return;
-				const delay = 200 + i * 42;
-				const side = (((i * 97) % 200) - 100) / 100;
-				letter.animate(
-					[
-						{ transform: `translate(${side * width * 0.5}px, ${-height * 0.8}px)` },
-						{ transform: 'none', offset: 0.75 },
-						{ transform: 'scale(0)' }
-					],
-					{ duration: 420, delay, fill: 'both', easing: 'ease-in', pseudoElement: '::before' }
-				);
-				const glyph = letter.firstElementChild;
-				if (glyph) enter(glyph, 'scaleY(0)', 280, delay + 310, popEasing);
-			});
-			await pause(3300);
-
-			(await cut('built')).animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], {
-				duration: 220,
-				easing: wipeEasing
-			});
-			const rows = built.rows();
-			rows.forEach((row, i) => {
-				if (i < rows.length / 2) {
-					enter(row, 'translateX(-110%) skewX(-24deg)', 340, 80, 'cubic-bezier(.2,.8,.3,1)');
-					return;
-				}
-				row.animate(
-					[
-						{ transform: `translateY(${-height}px)` },
-						{ transform: 'none', offset: 0.6, easing: 'ease-out' },
-						{ transform: 'scaleY(.93)', offset: 0.75 },
-						{ transform: 'none' }
-					],
-					{ duration: 480, delay: 1150, fill: 'backwards', easing: 'ease-in' }
-				);
-			});
-			await pause(3000);
-
-			under = 'built';
-			scene = 'done';
-			await tick();
-			fitName();
-			dot = home();
-			draw();
-			const parts = hero.querySelectorAll('.final li, .need, .own');
-			parts.forEach((part, i) => {
+			await say('done');
+			hero.querySelectorAll('.final .part').forEach((part, i) => {
 				part.animate(
 					[
-						{ transform: 'translateY(24px)', opacity: 0 },
+						{ transform: 'translateY(28px)', opacity: 0 },
 						{ transform: 'none', opacity: 1 }
 					],
-					{
-						duration: 360,
-						delay: 200 + i * 110,
-						fill: 'backwards',
-						easing: 'cubic-bezier(.2,.9,.2,1)'
-					}
+					{ duration: 800, delay: 250 + i * 130, fill: 'backwards', easing: riseEasing }
 				);
 			});
-			if (sections.built) await circle(sections.built, false, 480);
-			under = undefined;
+			await pause(650);
+			const end = home();
+			dot = { ...end, y: -end.r * 2 };
 			dotHidden = false;
+			await hop(end, 320, 0, run.signal);
 			played = true;
 			follow();
 		} catch (error) {
@@ -281,7 +229,7 @@
 
 	/** Once the intro is over, scrolling carries the dot from the name down to the trail. */
 	function follow() {
-		if (scene !== 'done' || under || answer) return;
+		if (!played || scene !== 'done' || answer) return;
 		move.abort();
 		aimed = undefined;
 		const from = home();
@@ -293,13 +241,14 @@
 			r: from.r + (to.r - from.r) * t
 		};
 		dotHidden = t >= 1;
+		falling = t > 0;
 		draw();
 	}
 
 	/** The dot marks the choice under the pointer or the keyboard focus. */
 	function aim(index?: number) {
 		clearTimeout(leaving);
-		if (scene !== 'done' || under || answer) return;
+		if (!played || scene !== 'done' || answer) return;
 		aimed = index;
 		move.abort();
 		move = new AbortController();
@@ -368,19 +317,17 @@
 	}
 
 	function onscroll() {
-		if ((scene !== 'done' || under) && scrollY > 30) finish();
+		if (!played && scrollY > 30) finish();
 		else follow();
 	}
 
 	function measure() {
-		tall = hero.offsetWidth <= hero.offsetHeight;
-		fitName();
 		follow();
 	}
 
 	onMount(() => {
 		const observer = new ResizeObserver(measure);
-		void document.fonts.load('800 100px "Lexend Variable"', 'Harıkı').finally(() => {
+		void document.fonts.load('700 100px "Lexend Variable"', 'Harıkı').finally(() => {
 			measure();
 			observer.observe(hero);
 			// Someone may have skipped the intro while the font was loading.
@@ -399,7 +346,11 @@
 
 <svelte:window {onscroll} onkeydown={(event) => event.key === 'Escape' && void close()} />
 
-<section class="hero" bind:this={hero}>
+<section
+	class={['hero', { dark: scene !== 'done', answering: answer !== undefined }]}
+	bind:this={hero}
+>
+	<Dawn light={lights[scene]} />
 	<header>
 		<nav aria-label="Main">
 			<a href="#projects">Projects</a>
@@ -409,32 +360,24 @@
 	</header>
 
 	<div class="scenes" aria-hidden="true">
-		<div class={['scene', { on: shown('greeting') }]} bind:this={sections.greeting}>
-			<Poster bind:this={greeting} lines={["Hi, I'm", 'Harıkı']} spread={!tall} />
+		<div class={['scene', { on: scene === 'greeting' }]} bind:this={sections.greeting}>
+			{#each ["Hi, I'm ", 'Harıkı'] as word, w (w)}
+				<span class="word"
+					>{#each word as character, i (i)}
+						<span class={['glyph', { dotted: character === 'ı' && i < word.length - 1 }]}
+							>{character}</span
+						>
+					{/each}</span
+				>
+			{/each}
 		</div>
-		<div class={['scene years', { on: shown('years') }]} bind:this={sections.years}>
-			<Poster
-				bind:this={years}
-				lines={tall
-					? ['8+', 'years of', 'building', 'software']
-					: ['8+ years', 'of building software']}
-			/>
-		</div>
-		<div class={['scene ai', { on: shown('ai') }]} bind:this={sections.ai}>
-			<Poster
-				bind:this={ai}
-				lines={tall ? ['With AI', 'since the', 'early days'] : ['With AI', 'since the early days']}
-			/>
-		</div>
-		<div
-			class={['scene built', { on: shown('built'), closing: scene === 'done' }]}
-			bind:this={sections.built}
-		>
-			<Poster
-				bind:this={built}
-				lines={tall ? ['Built', 'fast.', 'Built', 'to last.'] : ['Built fast.', 'Built to last.']}
-			/>
-		</div>
+		{#each statements as { id, lines } (id)}
+			<div class={['scene', { on: scene === id }]} bind:this={sections[id]}>
+				{#each lines as line (line)}
+					<span class="line"><span>{line}</span></span>
+				{/each}
+			</div>
+		{/each}
 		{#if caret}
 			<i
 				class={['caret', { still: caret.still }]}
@@ -446,15 +389,11 @@
 	</div>
 
 	<div class={['final', { on: scene === 'done' }]} inert={answer !== undefined}>
-		<div class="intro" bind:this={intro}>
-			<h1 bind:this={name}><Wordmark bind:this={wordmark} /></h1>
-			<ul bind:this={list}>
-				{#each expertise as line (line)}
-					<li>{line}</li>
-				{/each}
-			</ul>
+		<div class="intro">
+			<h1 class="part"><Wordmark bind:this={wordmark} /></h1>
+			<p class="part">{introduction}</p>
 		</div>
-		<div class="ask">
+		<div class="ask part">
 			<h2 class="need" id="need">What do you need?</h2>
 			<ul class="options" aria-labelledby="need" bind:this={options}>
 				{#each needs as need, i (need.label)}
@@ -478,7 +417,7 @@
 				<input
 					bind:value={message}
 					aria-label="Tell me in your own words"
-					placeholder="Or tell me in your own words"
+					placeholder="In your own words"
 					maxlength="1000"
 				>
 				<button type="submit">Send</button>
@@ -488,25 +427,30 @@
 
 	{#if answer}
 		<div class="answer" bind:this={panel} role="dialog" aria-labelledby="answer-title">
-			<h2 id="answer-title" tabindex="-1">{answer.title}</h2>
-			<p>{answer.body}</p>
-			<div class="actions">
-				<a class="email" href={answer.email}>Email me about it</a>
-				{#if answer.link}
-					<a class="link" href={answer.link.href}>{answer.link.label}</a>
-				{/if}
-				<button type="button" onclick={close}>Back</button>
+			<Forest />
+			<div class="reply">
+				<h2 id="answer-title" tabindex="-1">{answer.title}</h2>
+				<p>{answer.body}</p>
+				<div class="actions">
+					<a class="email" href={answer.email}>Email me about it</a>
+					<button type="button" onclick={close}>Back</button>
+				</div>
 			</div>
+			{#if answer.proof}
+				<Proof proof={answer.proof} />
+			{/if}
 		</div>
 	{:else}
 		<p class="hint" aria-hidden="true">Scroll to explore</p>
 	{/if}
-	<div class={['actor', { hidden: dotHidden }]} bind:this={dotElement}></div>
+	<div class={['actor', { hidden: dotHidden, falling }]} bind:this={dotElement}></div>
 </section>
 
 <style>
 	.hero {
-		--short: min(1svh, 11px);
+		/* One unit for all type here, so a large screen gets the same picture, only larger. */
+		--s: min(1vw, 1.78svh);
+		--side: max(var(--gutter), 6vw);
 		position: relative;
 		z-index: 3;
 		height: 100svh;
@@ -514,56 +458,93 @@
 	}
 	header {
 		position: absolute;
-		inset: 20px var(--gutter) auto;
+		inset: calc(var(--s) * 2) var(--side) auto;
 		z-index: 7;
 		display: flex;
 		justify-content: flex-end;
+		font-size: max(17px, calc(var(--s) * 1.15));
 		font-weight: 600;
 		pointer-events: none;
 	}
 	nav {
 		display: flex;
-		gap: clamp(14px, 2vw, 28px);
+		gap: max(18px, calc(var(--s) * 2.4));
 		pointer-events: auto;
 	}
 	nav a:hover {
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 	}
-	.scenes,
-	.scene {
+	header,
+	.hint {
+		transition: color 1s;
+	}
+	:global(.js) .dark :is(header, .hint),
+	.answering header {
+		color: white;
+	}
+	.scenes {
 		position: absolute;
 		inset: 0;
 		overflow: hidden;
-	}
-	.scenes {
+		color: white;
+		font-size: calc(var(--s) * 8);
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.035em;
 		pointer-events: none;
 	}
 	.scene {
+		position: absolute;
+		inset: 0 var(--side) 24%;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
 		visibility: hidden;
+	}
+	.scene:first-child {
+		flex-flow: row wrap;
+		justify-content: flex-start;
+		align-content: center;
+		font-size: calc(var(--s) * 10);
 	}
 	:global(.js) .scene.on {
 		visibility: visible;
 	}
-	.years {
-		background: var(--color-dot);
-		color: #0a1430;
+	.word {
+		display: flex;
+		white-space: pre;
 	}
-	.ai {
-		background: linear-gradient(160deg, var(--color-blue), var(--color-aqua));
+	.glyph {
+		position: relative;
+		display: block;
 	}
-	.built {
-		background: var(--color-sun);
+	.dotted::after {
+		content: '';
+		position: absolute;
+		top: 0.04em;
+		left: calc(50% + 0.029em);
+		width: 0.2em;
+		height: 0.2em;
+		margin-left: -0.1em;
+		border-radius: 50%;
+		background: currentColor;
 	}
-	/* While it closes, the last scene has to sit above the finished screen. */
-	.scenes:has(.closing.on) {
-		z-index: 4;
+	/* The mask the lines rise from. The padding keeps descenders inside it. */
+	.line {
+		overflow: hidden;
+		padding: 0.04em 0 0.16em;
+		margin-bottom: -0.08em;
+		white-space: nowrap;
+	}
+	.line > span {
+		display: block;
 	}
 	.caret {
 		position: absolute;
-		width: 0.055em;
-		height: 0.74em;
-		background: var(--color-dot);
+		width: 0.045em;
+		height: 0.84em;
+		background: #1fcf7f;
 	}
 	.still {
 		animation: blink 0.5s steps(1) infinite;
@@ -575,123 +556,142 @@
 	}
 	.final {
 		position: absolute;
-		inset: 62px var(--gutter) 58px;
+		z-index: 1;
+		inset: calc(var(--s) * 5) var(--side) 21%;
 		display: grid;
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-		gap: 5vw;
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		align-items: center;
+		gap: calc(var(--s) * 7);
 	}
-	:global(.js) .final:not(.on) {
+	:global(.js) .dark .final {
 		visibility: hidden;
 	}
 	.intro {
-		--wordmark: min(17vw, 30svh);
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		min-height: 0;
+		--wordmark: calc(var(--s) * 13);
 	}
 	h1 {
 		width: max-content;
+		margin-left: calc(var(--wordmark) * -0.075);
 	}
-	.intro ul {
-		font-size: clamp(17px, 1.9vw, 34px);
+	.intro p {
+		max-width: 21em;
+		margin-top: calc(var(--s) * 1.6);
+		font-size: max(18px, calc(var(--s) * 2.05));
 		font-weight: 500;
-		line-height: 1.3;
+		line-height: 1.4;
 		letter-spacing: -0.015em;
 	}
-	.intro li {
-		padding: 0.42em 0;
-		border-top: 2px solid var(--color-line);
-	}
 	.ask {
-		align-self: end;
+		padding: calc(var(--s) * 2.4) calc(var(--s) * 2.6);
+		border-radius: calc(var(--s) * 1.6);
+		background: white;
+		box-shadow: 0 calc(var(--s) * 1.6) calc(var(--s) * 5) #24618f33;
 	}
 	.need {
-		font-size: clamp(16px, 1.45vw, 22px);
-		font-weight: 600;
+		font-size: max(17px, calc(var(--s) * 1.25));
+		font-weight: 500;
+		color: var(--color-soft);
 	}
-	.options button {
-		padding: 0.24em 0;
-		font-size: min(3.5vw, calc(var(--short) * 6.6));
-		font-weight: 800;
-		line-height: 1;
-		letter-spacing: -0.03em;
-		text-align: left;
-		transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.2, 1);
+	.options {
+		margin-top: calc(var(--s) * 0.8);
 	}
 	.options li {
-		display: flex;
+		border-bottom: 1px solid var(--color-line);
+	}
+	.options button {
+		width: 100%;
+		padding: 0.62em 0;
+		font-size: max(20px, calc(var(--s) * 2.1));
+		font-weight: 700;
+		line-height: 1.15;
+		letter-spacing: -0.025em;
+		text-align: left;
+		transition: padding 0.25s cubic-bezier(0.2, 0.9, 0.2, 1);
 	}
 	.options .aimed {
-		transform: translateX(0.75em);
+		padding-left: 0.8em;
 	}
 	.own {
 		display: flex;
 		gap: 16px;
-		margin-top: 14px;
-		border-bottom: 2px solid;
-	}
-	.own:focus-within {
-		border-color: var(--color-dot);
+		margin-top: calc(var(--s) * 1.4);
+		font-size: max(17px, calc(var(--s) * 1.25));
 	}
 	input {
 		flex: 1;
 		min-width: 0;
-		padding: 10px 0;
+		padding: 0.5em 0;
+		border-bottom: 2px solid var(--color-ink);
 		outline: 0;
+	}
+	input:focus {
+		border-color: var(--color-dot);
 	}
 	input::placeholder {
 		color: var(--color-soft);
 		opacity: 1;
 	}
 	.own button {
-		font-weight: 700;
+		padding: 0.5em 1.3em;
+		border-radius: 99px;
+		background: var(--color-ink);
+		color: white;
+		font-weight: 600;
 	}
 	.answer {
 		position: absolute;
 		inset: 0;
 		z-index: 6;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		gap: clamp(18px, 3svh, 34px);
-		padding: 64px var(--gutter) 56px;
-		overflow-y: auto;
-		background: var(--color-dot);
-		color: #0a1430;
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		align-items: center;
+		gap: calc(var(--s) * 6);
+		padding: calc(var(--s) * 6) var(--side) calc(var(--s) * 4);
+		overflow: hidden auto;
+		background: #0e5443;
+		color: white;
+	}
+	.reply {
+		position: relative;
+		margin-bottom: 12svh;
 	}
 	.answer h2 {
-		font-size: min(8.4vw, 17svh);
-		font-weight: 800;
-		line-height: 1.02;
-		letter-spacing: -0.03em;
+		font-size: calc(var(--s) * 5.6);
+		font-weight: 700;
+		line-height: 1.05;
+		letter-spacing: -0.035em;
 		outline: 0;
 	}
 	.answer p {
-		max-width: 30em;
-		font-size: clamp(19px, 2.2vw, 34px);
-		line-height: 1.25;
+		max-width: 24em;
+		margin: calc(var(--s) * 1.8) 0 calc(var(--s) * 2.4);
+		font-size: max(18px, calc(var(--s) * 1.9));
+		line-height: 1.4;
 		overflow-wrap: anywhere;
 	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
-		gap: 14px 30px;
-		font-weight: 700;
+		gap: 14px;
+		font-size: max(18px, calc(var(--s) * 1.35));
+		font-weight: 600;
 	}
-	.email {
-		padding: 14px 28px;
+	.actions > * {
+		background: #0b3f34b3;
+		padding: 0.7em 1.6em;
+		border: 2px solid white;
 		border-radius: 99px;
-		background: #0a1430;
-		color: white;
+	}
+	.actions .email {
+		background: white;
+		color: var(--color-ink);
 	}
 	.hint {
 		position: absolute;
-		right: var(--gutter);
-		bottom: 18px;
+		right: var(--side);
+		bottom: calc(var(--s) * 1.6);
 		z-index: 7;
-		font-size: 17px;
+		font-size: max(17px, calc(var(--s) * 1.15));
 		font-weight: 600;
 	}
 	:global(html:not(.js)) .hint {
@@ -711,26 +711,60 @@
 		visibility: hidden;
 		will-change: transform;
 	}
+	/* On its way down it passes behind the words. */
+	.falling {
+		z-index: 0;
+	}
 	:global(.js) .actor:not(.hidden) {
 		visibility: visible;
 	}
 	@media (max-aspect-ratio: 1 / 1) {
+		.scenes {
+			font-size: min(10vw, 9svh);
+		}
+		.scene:first-child {
+			font-size: min(18vw, 14svh);
+		}
 		.final {
 			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: minmax(0, 1fr) auto;
-			gap: 2svh;
+			align-content: space-evenly;
+			inset: 60px var(--side) 56px;
+			gap: 20px;
 		}
-		.intro ul {
-			font-size: clamp(13px, 4.1vw, 30px);
+		.intro {
+			--wordmark: min(24vw, 17svh);
 		}
-		.intro li {
-			padding: 0.3em 0;
+		.intro p {
+			margin-top: 12px;
+			font-size: clamp(17px, 2.7vw, 34px);
+		}
+		.ask {
+			padding: 20px 22px;
+			border-radius: 20px;
 		}
 		.options button {
-			font-size: min(7.4vw, 4.6svh);
+			font-size: clamp(20px, 3.4vw, 40px);
+		}
+		.answer {
+			grid-template-columns: minmax(0, 1fr);
+			align-content: center;
+			gap: 16px;
+			padding: 14px var(--side);
+		}
+		.answering header {
+			visibility: hidden;
+		}
+		.actions > * {
+			padding: 0.6em 1.2em;
+		}
+		.reply {
+			margin-bottom: 0;
 		}
 		.answer h2 {
-			font-size: 12vw;
+			font-size: min(10vw, 6.4svh);
+		}
+		.answer p {
+			margin: 12px 0 18px;
 		}
 	}
 </style>
