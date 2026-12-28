@@ -9,8 +9,12 @@
 	role="img"
 	aria-label="One question goes in, four services answer together"
 >
-	{#each paths as path (path)}<path class="wire" d={path} />{/each}
-	{#each rows as y (y)}<rect x="450" y={y - 28} width="92" height="56" rx="14" />{/each}
+	{#each paths as path (path)}
+		<path class="wire" d={path} />
+	{/each}
+	{#each rows as y (y)}
+		<rect x="450" y={y - 28} width="92" height="56" rx="14" />
+	{/each}
 	<rect class="door" x="222" y="112" width="58" height="136" rx="12" />
 	<rect class="phone" x="18" y="104" width="78" height="152" rx="16" />
 	{#each paths as path (path)}

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import '../app.css';
+	import SiteHeader from '#lib/features/shell/SiteHeader.svelte';
 	import { onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import SiteHeader from '#lib/features/shell/SiteHeader.svelte';
 
 	const { children } = $props();
 
@@ -18,5 +18,7 @@
 	});
 </script>
 
-{#if page.url.pathname !== '/'}<SiteHeader />{/if}
+{#if page.url.pathname !== '/'}
+	<SiteHeader />
+{/if}
 {@render children()}

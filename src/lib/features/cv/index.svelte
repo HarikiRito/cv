@@ -23,7 +23,9 @@
 		engineering teams, and I've worked with AI coding agents on production software for over 2
 		years.
 	</p>
-	<button class="mt-6 pill print:hidden" onclick={() => print()}>Print or save as PDF</button>
+	<button type="button" class="mt-6 pill print:hidden" onclick={() => print()}>
+		Print or save as PDF
+	</button>
 
 	<h2>Skills</h2>
 	<dl class="grid gap-x-8 gap-y-1 sm:grid-cols-[9rem_1fr] print:grid-cols-[8rem_1fr]">
@@ -39,13 +41,17 @@
 			<h3>{job.company}, {job.role}</h3>
 			<p class="text-soft">{job.period}, Hanoi</p>
 			<ul>
-				{#each job.highlights as highlight (highlight)}<li>{highlight}</li>{/each}
+				{#each job.highlights as highlight (highlight)}
+					<li>{highlight}</li>
+				{/each}
 			</ul>
 			{#if job.client}
 				<h4 class="mt-4 font-bold">Client: {job.client.name}</h4>
 				<p class="text-soft">{job.client.about}</p>
 				<ul>
-					{#each job.client.highlights as highlight (highlight)}<li>{highlight}</li>{/each}
+					{#each job.client.highlights as highlight (highlight)}
+						<li>{highlight}</li>
+					{/each}
 				</ul>
 			{/if}
 		</article>
@@ -57,16 +63,20 @@
 			<h3>{project.name}, {project.role}</h3>
 			<p class="text-soft">{project.team}, {project.period}. {project.tech}</p>
 			<ul>
-				{#each project.milestones as milestone (milestone.title)}<li>
+				{#each project.milestones as milestone (milestone.title)}
+					<li>
 						{milestone.technical}
-					</li>{/each}
+					</li>
+				{/each}
 			</ul>
 		</article>
 	{/each}
 
 	<h2>Personal projects</h2>
 	<ul>
-		{#each sideProjects as side (side.name)}<li><b>{side.name}.</b> {side.body}</li>{/each}
+		{#each sideProjects as side (side.name)}
+			<li><b>{side.name}.</b> {side.body}</li>
+		{/each}
 	</ul>
 
 	<h2>Education</h2>

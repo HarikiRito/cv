@@ -9,7 +9,9 @@
 </script>
 
 <header>
-	<a class="home" href="/" aria-label="Hariki, home">Harik<span>ı<i></i></span></a>
+	<a class="home" href="/" aria-label="Hariki, home"
+		>Harik<span>ı<i></i></span></a
+	>
 	<nav aria-label="Main">
 		{#each links as link (link.href)}
 			<a

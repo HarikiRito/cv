@@ -8,7 +8,7 @@
 	<article>
 		<time class="text-soft" datetime={post.date}>{formatDate(post.date)}</time>
 		<h1 class="mt-2 text-5xl leading-none font-extrabold tracking-tighter">{post.title}</h1>
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -- posts are Markdown files from this repo -->
+		<!-- Safe: posts are Markdown files from this repo. -->
 		<div class="body">{@html post.html}</div>
 	</article>
 	<a class="mt-12 inline-block font-semibold link" href="/blog">All posts</a>

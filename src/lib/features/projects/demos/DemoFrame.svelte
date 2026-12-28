@@ -17,7 +17,9 @@
 	{#key run}
 		<div class={['stage', { waiting: action && run === 0 }]}>{@render children(run)}</div>
 	{/key}
-	{#if action}<button class="pill" onclick={() => run++}>{action}</button>{/if}
+	{#if action}
+		<button type="button" class="pill" onclick={() => run++}>{action}</button>
+	{/if}
 </div>
 
 <style>

@@ -6,25 +6,54 @@ export const profile = {
 	email: 'nxh0809@gmail.com',
 	github: 'https://github.com/HarikiRito',
 	linkedin: 'https://linkedin.com/in/harikirito',
-	pitch:
-		"I'm Hariki, a technical lead in Hanoi. I build products with AI agents and lead the teams behind them.",
 	description:
 		'Hariki (Nghiêm Xuân Hậu) is a technical lead in Hanoi who builds web, mobile and backend products with AI agents.'
 };
 
-export const services = [
+/** The quick introduction next to the name. */
+export const expertise = [
+	'Technical lead with 8+ years in software',
+	'Web, mobile and backend, idea to launch',
+	'Building with AI since the early days',
+	'Teams trained to work with AI agents'
+];
+
+export interface Need {
+	label: string;
+	/** Without an answer, the choice scrolls on to the story. */
+	answer?: { title: string; body: string; link: { href: string; label: string } };
+}
+
+/** What a visitor can pick under "What do you need?". */
+export const needs: Need[] = [
 	{
-		title: 'AI in your workflow',
-		body: 'Coding agents doing real work, with checks around them'
+		label: 'An app or a website',
+		answer: {
+			title: 'From first idea to launch.',
+			body: 'Web, mobile and backend. AI agents write alongside me, and tests decide what ships.',
+			link: {
+				href: '/projects/vitex#a-whole-app-rebuilt-in-2-weeks',
+				label: 'See an app rebuilt in 2 weeks'
+			}
+		}
 	},
 	{
-		title: 'Full-stack products',
-		body: 'Web, mobile and backend, from first idea to launch'
+		label: 'AI agents on my team',
+		answer: {
+			title: "Let's give agents real work.",
+			body: 'I set up coding agents in your codebase, with checks around them so you can trust the result.',
+			link: { href: '/projects/vitex', label: 'See my work at Vitex' }
+		}
 	},
 	{
-		title: 'Team training',
-		body: 'Workshops that took one company from 5% to 80% AI use'
-	}
+		label: 'Training for my team',
+		answer: {
+			title: 'Your team, building with AI.',
+			body: 'My workshops took one company from 5% to 80% AI use.',
+			link: { href: '/projects/vitex#from-5-to-80-using-ai', label: 'See how that went' }
+		}
+	},
+	{ label: 'Just looking around' }
 ];
 
 export const layers = [

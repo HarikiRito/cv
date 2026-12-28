@@ -1,13 +1,13 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
 	"files": {
 		"includes": [
 			"src/**/*.ts",
+			"src/**/*.svelte",
 			"src/**/*.css",
 			"*.json",
 			"*.ts",
 			"*.js",
-			"!**/*.svelte",
 			"!**/node_modules",
 			"!**/build",
 			"!**/dist",
@@ -23,7 +23,8 @@
 				"useConst": "error",
 				"noNonNullAssertion": "off",
 				"useBlockStatements": "off",
-				"noParameterAssign": "warn"
+				"noParameterAssign": "warn",
+				"noDescendingSpecificity": "off"
 			},
 			"suspicious": {
 				"noExplicitAny": "error",
@@ -37,7 +38,8 @@
 				"noBannedTypes": "warn",
 				"useArrowFunction": "off",
 				"noStaticOnlyClass": "off",
-				"noThisInStatic": "off"
+				"noThisInStatic": "off",
+				"noImportantStyles": "off"
 			},
 			"a11y": {
 				"useKeyWithClickEvents": "warn",
@@ -61,6 +63,26 @@
 			"trailingCommas": "none"
 		}
 	},
-	"css": { "parser": { "tailwindDirectives": true } },
-	"assist": { "actions": { "source": { "organizeImports": "on" } } }
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		},
+		"formatter": {
+			"quoteStyle": "single"
+		}
+	},
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
+	},
+	"html": {
+		"experimentalFullSupportEnabled": true,
+		"formatter": {
+			"enabled": true,
+			"indentScriptAndStyle": true
+		}
+	}
 }

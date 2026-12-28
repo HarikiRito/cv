@@ -4,9 +4,9 @@
 	import Ending from './Ending.svelte';
 	import Layers from './Layers.svelte';
 	import Leap from './Leap.svelte';
+	import type { Spot } from './motion.js';
 	import Opening from './Opening.svelte';
 	import ProjectList from './ProjectList.svelte';
-	import type { Spot } from './motion.js';
 	import { measureScreen } from './screen.svelte.js';
 
 	let opening: Opening;

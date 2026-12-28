@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
-	import { prefersStill } from '#lib/features/journey/motion.js';
 
 	// The same six blocks every time. Only their order and width (in columns of 6) change.
 	const blocks = ['#14121f', '#ff4b2b', '#7a4b86', '#ffc83d', '#8fb7cc', '#ffffff'];
@@ -38,14 +37,14 @@
 	<div class="browser" aria-hidden="true">
 		{#each pages[page % pages.length] ?? [] as [block, columns] (block)}
 			<i
-				animate:flip={{ duration: prefersStill() ? 0 : 700 }}
+				animate:flip={{ duration: 700 }}
 				style:background={blocks[block]}
 				style:grid-column="span {columns}"
 			></i>
 		{/each}
 	</div>
 	<p aria-live="polite">{names[page % names.length]}</p>
-	<button class="pill" onclick={() => page++}>Build another page</button>
+	<button type="button" class="pill" onclick={() => page++}>Build another page</button>
 </div>
 
 <style>

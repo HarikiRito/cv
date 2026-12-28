@@ -265,6 +265,20 @@ export const projects: Project[] = [
 
 export const findProject = (slug: string) => projects.find((project) => project.slug === slug);
 
+/** Address of one milestone inside its project page. */
+export const milestoneId = (title: string) =>
+	title
+		.toLowerCase()
+		.replaceAll(/[^a-z0-9]+/g, '-')
+		.replaceAll(/^-|-$/g, '');
+
+export const workingOn = {
+	name: 'Manhi',
+	body: 'A money tracker you talk to. Say what you spent and it files it for you.',
+	href: 'https://manhi.app',
+	site: 'manhi.app'
+};
+
 /** Smaller things, named but without their own page. */
 export const sideProjects = [
 	{
