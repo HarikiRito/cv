@@ -550,10 +550,10 @@
 		color: #0a1430;
 	}
 	.ai {
-		background: var(--color-blue);
+		background: linear-gradient(160deg, var(--color-blue), var(--color-aqua));
 	}
 	.built {
-		background: var(--color-sky);
+		background: var(--color-sun);
 	}
 	/* While it closes, the last scene has to sit above the finished screen. */
 	.scenes:has(.closing.on) {

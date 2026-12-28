@@ -86,7 +86,7 @@
 			<div class="screen good" style:clip-path="inset(0 {100 - polish * 100}% 0 0)">
 				<svg viewBox="0 0 230 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 					<rect width="230" height="150" fill="#a9dcfd" />
-					<circle cx="172" cy="52" r="22" fill="white" />
+					<circle cx="172" cy="52" r="22" fill="#ffd54f" />
 					<path d="M0 92q29-24 58 0t58 0 58 0 58 0v60H0z" fill="#8fd3fe" />
 					<path d="M-30 114q29-20 58 0t58 0 58 0 58 0 58 0v40H-30z" fill="#24618f" />
 					<path d="M62 98 104 74q12-5 12 2 0 5-10 10L68 104z" fill="white" />
@@ -204,10 +204,10 @@
 			color 0.4s;
 	}
 	.sorted .first {
-		background: var(--color-blue);
+		background: var(--color-sun);
 	}
 	.sorted .idea:not(.first) {
-		background: #e0f3ff;
+		background: #ffffffa0;
 		box-shadow: none;
 		color: var(--color-soft);
 	}
@@ -495,7 +495,7 @@
 		flex: 1;
 		height: calc(var(--u) * var(--h));
 		border-radius: calc(var(--u) * 1.2) calc(var(--u) * 1.2) 0 0;
-		background: #c6e8ff;
+		background: var(--color-sun);
 		transform: scaleY(var(--show));
 		transform-origin: 50% 100%;
 	}

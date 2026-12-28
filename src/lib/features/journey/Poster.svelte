@@ -45,7 +45,10 @@
 		stretch();
 		const observer = new ResizeObserver(stretch);
 		observer.observe(root);
+		// A first visit can start with the fallback font, which has other widths.
+		document.fonts.addEventListener('loadingdone', stretch);
 		return () => {
+			document.fonts.removeEventListener('loadingdone', stretch);
 			observer.disconnect();
 		};
 	});

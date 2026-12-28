@@ -41,7 +41,7 @@
 <style>
 	section {
 		padding: clamp(80px, 13vh, 150px) var(--gutter);
-		background: var(--color-blue);
+		background: linear-gradient(#5cc0ff, #c9f0ff);
 	}
 	.intro {
 		max-width: 32em;
@@ -88,7 +88,7 @@
 		height: 54px;
 		border: 6px solid white;
 		border-radius: 50%;
-		background: var(--color-blue);
+		background: #8fd6ff;
 		font-size: 18px;
 		font-style: normal;
 		font-weight: 700;
@@ -114,7 +114,12 @@
 	.skills {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		gap: 40px clamp(28px, 4vw, 72px);
+		gap: 16px;
+	}
+	article {
+		padding: clamp(22px, 2.2vw, 36px);
+		border-radius: 22px;
+		background: white;
 	}
 	h3 {
 		font-size: clamp(26px, 2.5vw, 38px);
@@ -129,6 +134,8 @@
 		margin-top: 8px;
 	}
 	article a {
+		display: block;
+		text-wrap: balance;
 		font-weight: 600;
 	}
 	@media (max-width: 760px) {
