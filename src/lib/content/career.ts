@@ -1,4 +1,4 @@
-export type JobId = 'vnp' | 'futa' | 'ntq' | 'gts' | 'vitex';
+export type JobId = 'vnp' | 'futa' | 'ntq' | 'gts' | 'vitex' | 'epicshot';
 
 export interface Job {
 	id: JobId;
@@ -7,8 +7,6 @@ export interface Job {
 	period: string;
 	summary: string;
 	highlights: string[];
-	/** Client work done while at this company. */
-	client?: { name: string; about: string; highlights: string[] };
 	/** Slug of the project page that shows this work, when there is one. */
 	project?: string;
 }
@@ -66,26 +64,32 @@ export const jobs: Job[] = [
 		company: 'Vitex',
 		role: 'Technical Lead',
 		period: 'Aug 2024 to now',
-		summary: 'Built a team of 11, and the apps for our client EpicShot.',
+		summary: 'Built a team of 11, trained it to work with AI, and raised the quality of its code.',
 		highlights: [
 			'Built and mentored a team of 11 frontend engineers from the ground up.',
 			'Drove AI adoption from 5% to 80% of the engineering team through workshops.',
-			'Uses an AI coding agent on a production system that has run stably for 2 years.',
-			'Managed Deployment Hub, a Dockerized platform that validates code and deploys on merge.',
-			'Built an AI code review tool for GitLab.'
+			'Built an AI code review tool for GitLab.',
+			'Managed Deployment Hub, a Dockerized platform that validates code and deploys on merge.'
 		],
-		client: {
-			name: 'EpicShot',
-			about: 'Photo and video for bungee jumping sites',
-			highlights: [
-				'Rewrote the photographer app from React Native to Flutter in 2 weeks, alone, matching the Figma design.',
-				'Moved video processing from C# to a Go and FFmpeg pipeline that idles at about 12 MB of memory.',
-				'Built a React Native app that controls Canon cameras over WiFi.',
-				'Moved the web app from Next.js to Vite and TanStack, cutting build time by 60%.',
-				'Added real-time updates across the Flutter apps with RabbitMQ.',
-				'Took Flutter end-to-end test coverage from zero to 100%, cutting regression bugs by 80%.'
-			]
-		},
 		project: 'vitex'
+	},
+	{
+		id: 'epicshot',
+		company: 'EpicShot',
+		role: 'Senior Software Engineer',
+		period: '2024 to now',
+		summary: 'Lead the apps that film, sort and sell bungee jump photos and videos.',
+		highlights: [
+			'Lead developer of the photographer app. Rewrote it from React Native to Flutter in 2 weeks, alone, matching the Figma design.',
+			'Built camera control over WiFi, SD card import with verified copies, and on-device photo editing that keeps image quality.',
+			'Built a live queue board for tablet and phone, with trips, seats and wristband scanning.',
+			'Made live updates over RabbitMQ recover from dropped connections, and moved crash reporting to Sentry.',
+			'Added self-service payment to the SvelteKit customer portal, so customers can restore and buy archived media.',
+			'Helped move on-site video services from C# to Go and FFmpeg, idling at about 12 MB of memory.',
+			'Moved the web app from Next.js to Vite and TanStack, cutting build time by 60%.',
+			'Contributed to an AI code review agent in Go that remembers its findings and weighs replies from engineers.',
+			'Set up pull request checks for the Flutter app, the web app and the Go service.'
+		],
+		project: 'epicshot'
 	}
 ];

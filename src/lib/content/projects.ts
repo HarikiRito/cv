@@ -4,13 +4,15 @@ export type Demo =
 	| { kind: 'conveyor'; input: string; machine: string; output: string; note: string }
 	| { kind: 'broadcast'; event: string; receivers: string[] }
 	| { kind: 'race'; slow: RaceLane; fast: RaceLane }
-	| { kind: 'crowd'; total: number; start: number; goal: number; unit: string; action: string }
-	| { kind: 'checks'; checks: string[] }
+	| { kind: 'crowd'; total: number; start: number; goal: number; unit: string }
+	| { kind: 'checks'; checks: string[]; last: string }
 	| { kind: 'gateway' }
 	| { kind: 'blocks' }
 	| { kind: 'gauge'; score: number }
 	| { kind: 'stores' }
-	| { kind: 'purchase' };
+	| { kind: 'purchase' }
+	| { kind: 'straighten' }
+	| { kind: 'review' };
 
 export interface RaceLane {
 	label: string;
@@ -20,8 +22,6 @@ export interface RaceLane {
 }
 
 export interface Milestone {
-	/** Groups milestones under a heading when a project covers more than one thing. */
-	chapter?: string;
 	title: string;
 	/** Plain language. Someone outside tech should understand it. */
 	body: string;
@@ -39,57 +39,53 @@ export interface Project {
 	team: string;
 	period: string;
 	tech: string;
-	color: string;
 	milestones: Milestone[];
 }
 
 export const projects: Project[] = [
 	{
-		slug: 'vitex',
-		name: 'Vitex and EpicShot',
-		tagline: 'I lead the team at Vitex. Our client EpicShot films people while they bungee jump.',
-		role: 'Technical Lead',
-		team: 'Team of 11 at Vitex, 4 on EpicShot',
+		slug: 'epicshot',
+		name: 'EpicShot',
+		tagline:
+			'EpicShot films people while they bungee jump. I build the apps that catch the moment.',
+		role: 'Senior Software Engineer, leading the apps I own',
+		team: 'International team, working remotely',
 		period: '2024 to now',
-		tech: 'Flutter, React, React Native, TypeScript, Go, C#, RabbitMQ, Docker',
-		color: '#a5d3ea',
+		tech: 'Flutter, SvelteKit, React, TypeScript, Go, .NET, RabbitMQ, FFmpeg, Docker',
 		milestones: [
 			{
-				chapter: 'For our client, EpicShot',
 				title: 'Catch the jump',
-				body: 'Nobody jumps twice for a missed photo. I built an app that connects to the camera, so staff can take the shot and see it straight away. Try it.',
+				body: 'Nobody jumps twice for a missed photo. My app talks to the camera, so staff see every shot straight away and send it to the right person.',
 				technical:
-					'A React Native app that connects to Canon cameras over WiFi, captures shots in real time and manages camera content directly.',
+					'A tablet app that controls Canon cameras over WiFi, imports SD cards with verified copies, and only clears the originals once the upload is safe.',
 				demo: { kind: 'bungee' }
 			},
 			{
-				chapter: 'For our client, EpicShot',
 				title: 'A whole app rebuilt in 2 weeks',
 				body: 'The photographer app needed a new foundation. I rebuilt it alone, and kept every screen looking the way people knew it.',
 				technical:
-					'Rewrote the app from React Native to Flutter with full parity to the existing Figma design system.',
+					'Rewrote the app from React Native to Flutter in April 2026, matching the existing Figma design. It has grown every week since.',
 				demo: { kind: 'rebuild', days: 14 }
 			},
 			{
-				chapter: 'For our client, EpicShot',
-				title: 'Video on a very small computer',
-				body: 'Jump videos have to be prepared on site, on modest machines. I replaced the old program with one that barely uses any memory while it waits.',
+				title: 'Straighten a photo in seconds',
+				body: 'Photographers fix a crooked shot on the tablet, right after the jump. The edited photo still looks as good as the original.',
 				technical:
-					'Migrated the C# and .NET backend to Go, with an FFmpeg transcoding pipeline light enough for edge servers.',
-				demo: {
-					kind: 'conveyor',
-					input: 'Raw video',
-					machine: 'My program',
-					output: 'Ready to watch',
-					note: 'About 12 MB of memory while waiting'
-				}
+					'Crop, rotate and straighten in a single pass over the raw pixels, then re-encoded with the original JPEG settings and with its metadata kept.',
+				demo: { kind: 'straighten' }
 			},
 			{
-				chapter: 'For our client, EpicShot',
-				title: 'Everyone knows at the same moment',
-				body: 'When something happens on site, every app shows it right away. Nobody has to refresh or call around.',
+				title: 'The right jumper, every time',
+				body: 'On a busy day, a board shows who is waiting, who is ready and who sits where. Scan a wristband and the right person comes up.',
 				technical:
-					'Integrated RabbitMQ for instant notifications and live updates across the Flutter apps.',
+					'A live queue board for tablet and phone, with trips, seats and wristband scanning. Every change shows up on the other devices.',
+				demo: { kind: 'checks', checks: ['Wristband scanned', 'Seat given', 'Ready'], last: 'Jump' }
+			},
+			{
+				title: 'Everyone knows at the same moment',
+				body: 'When something happens on site, every app shows it right away, even after the connection drops and comes back.',
+				technical:
+					'Live updates over RabbitMQ across the Flutter apps and the on-site server, with dead connections detected and recovered.',
 				demo: {
 					kind: 'broadcast',
 					event: 'New jump',
@@ -97,45 +93,88 @@ export const projects: Project[] = [
 				}
 			},
 			{
-				chapter: 'For our client, EpicShot',
+				title: 'Video on a very small computer',
+				body: 'Jump videos are prepared on site, on modest machines. I helped replace the old program with one that barely uses any memory while it waits.',
+				technical:
+					'Moved on-site services from C# to Go, with an FFmpeg pipeline light enough for edge servers.',
+				demo: {
+					kind: 'conveyor',
+					input: 'Raw video',
+					machine: 'Video program',
+					output: 'Ready to watch',
+					note: 'About 12 MB of memory while waiting'
+				}
+			},
+			{
+				title: 'Old jumps, back on sale',
+				body: 'Photos from long ago used to stay locked away. Now customers can pay to bring them back by themselves.',
+				technical:
+					'A self-service payment flow in the SvelteKit customer portal that restores archived media, with guards so nobody pays twice.',
+				demo: { kind: 'purchase' }
+			},
+			{
+				title: 'An AI that reviews code',
+				body: 'Before new code goes in, an AI reads it and points out problems. I taught it to listen when an engineer answers back.',
+				technical:
+					'Contributed to a code review agent in Go: it remembers earlier findings, weighs replies, closes what is fixed and approves clean changes.',
+				demo: { kind: 'review' }
+			},
+			{
 				title: 'Less waiting for every change',
 				body: 'Preparing a new version of the web app used to eat into the day. I made it 60% faster.',
-				technical:
-					'Moved the React codebase from Next.js to Vite and TanStack, with full SPA support.',
+				technical: 'Moved the React web app from Next.js to Vite and TanStack.',
 				demo: {
 					kind: 'race',
 					slow: { label: 'Before', result: 'Full wait', seconds: 5 },
 					fast: { label: 'After', result: '60% less', seconds: 2 }
 				}
-			},
+			}
+		]
+	},
+	{
+		slug: 'vitex',
+		name: 'Vitex',
+		tagline:
+			'Here I look after people. I build the team, train it, and raise the quality of what it ships.',
+		role: 'Technical Lead',
+		team: '11 frontend engineers',
+		period: '2024 to now',
+		tech: 'AI coding agents, GitLab, Docker, CI/CD, TypeScript',
+		milestones: [
 			{
-				chapter: 'For the team at Vitex',
 				title: 'A team of 11, from zero',
-				body: 'There was no frontend team when I started. I built one and mentored it. Add the engineers yourself.',
+				body: 'There was no frontend team when I started. I built one and mentored it.',
 				technical: 'Built and mentored 11 frontend engineers from the ground up.',
-				demo: { kind: 'crowd', total: 11, start: 0, goal: 11, unit: 'engineers', action: 'Add one' }
+				demo: { kind: 'crowd', total: 11, start: 0, goal: 11, unit: 'engineers' }
 			},
 			{
-				chapter: 'For the team at Vitex',
 				title: 'From 5% to 80% using AI',
-				body: 'Most engineers had not tried AI at work. Hands-on workshops changed that. Sweep across the dots to spread it.',
+				body: 'Most engineers had not tried AI at work. Hands-on workshops changed that.',
 				technical: 'Drove company-wide AI adoption across the engineering team through workshops.',
+				demo: { kind: 'crowd', total: 100, start: 5, goal: 80, unit: '% use AI' }
+			},
+			{
+				title: 'A second pair of eyes on all code',
+				body: 'I built a tool that reads code changes and flags problems early, so people can spend their time on the hard questions.',
+				technical: 'An AI code review tool for GitLab merge requests.',
 				demo: {
-					kind: 'crowd',
-					total: 100,
-					start: 5,
-					goal: 80,
-					unit: '% use AI',
-					action: 'Run a workshop'
+					kind: 'conveyor',
+					input: 'New code',
+					machine: 'Review tool',
+					output: 'Better code',
+					note: 'Problems found before release'
 				}
 			},
 			{
-				chapter: 'For the team at Vitex',
 				title: 'New versions that ship themselves',
 				body: 'Releasing used to be manual work. Now each change is checked, and goes live once everything passes.',
 				technical:
 					'Managed Deployment Hub: a Dockerized CD platform with reusable templates, lint and structure validation in CI, and auto-deploy on merge to main.',
-				demo: { kind: 'checks', checks: ['Clean code', 'Right structure', 'Approved'] }
+				demo: {
+					kind: 'checks',
+					checks: ['Clean code', 'Right structure', 'Approved'],
+					last: 'Live'
+				}
 			}
 		]
 	},
@@ -147,7 +186,6 @@ export const projects: Project[] = [
 		team: 'Team of 8+',
 		period: '2022 to 2024',
 		tech: 'Flutter, Node.js, React, CI/CD',
-		color: '#ffc83d',
 		milestones: [
 			{
 				title: 'From 2 days to 4 hours',
@@ -164,7 +202,7 @@ export const projects: Project[] = [
 				title: 'Half as many failed releases',
 				body: 'Problems get caught before customers see them, because every change has to pass the same checks.',
 				technical: 'CI/CD pipelines with 90%+ code coverage and 50% fewer deployment failures.',
-				demo: { kind: 'checks', checks: ['Style', 'Tests', 'Build'] }
+				demo: { kind: 'checks', checks: ['Style', 'Tests', 'Build'], last: 'Live' }
 			}
 		]
 	},
@@ -176,7 +214,6 @@ export const projects: Project[] = [
 		team: 'Team of 8',
 		period: '15 months',
 		tech: 'Next.js 14, React, Contentful, Firebase, AWS Lambda',
-		color: '#ccd6df',
 		milestones: [
 			{
 				title: 'Quick to open',
@@ -214,7 +251,6 @@ export const projects: Project[] = [
 		team: 'Team of 10',
 		period: '20 months',
 		tech: 'Go, gRPC, GraphQL, PostgreSQL, Kubernetes, Redis',
-		color: '#b4ddbd',
 		milestones: [
 			{
 				title: 'One front door',
@@ -243,7 +279,6 @@ export const projects: Project[] = [
 		team: 'Team of 8',
 		period: '6 months',
 		tech: 'Flutter, Node.js, GraphQL, React, Next.js, PostgreSQL, Docker',
-		color: '#c9bdf2',
 		milestones: [
 			{
 				title: 'Made once, launched twice',
@@ -296,6 +331,5 @@ export const sideProjects = [
 		body: 'Puts many AI providers behind one key.',
 		href: 'https://github.com/HarikiRito/ai-proxy'
 	},
-	{ name: 'Team Skill Assessment', body: 'Shows a team what it knows and what to learn next.' },
-	{ name: 'AI Code Review', body: 'Reviews code changes in GitLab.' }
+	{ name: 'Team Skill Assessment', body: 'Shows a team what it knows and what to learn next.' }
 ];

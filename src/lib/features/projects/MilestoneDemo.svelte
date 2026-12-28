@@ -12,51 +12,82 @@
 	import Purchase from './demos/Purchase.svelte';
 	import Race from './demos/Race.svelte';
 	import Rebuild from './demos/Rebuild.svelte';
+	import Review from './demos/Review.svelte';
+	import Scrubbed from './demos/Scrubbed.svelte';
 	import Stores from './demos/Stores.svelte';
+	import Straighten from './demos/Straighten.svelte';
 
 	const { demo }: { demo: Demo } = $props();
 </script>
 
 {#if demo.kind === 'bungee'}
-	<Bungee />
-{:else if demo.kind === 'crowd'}
-	<Crowd {...demo} />
-{:else if demo.kind === 'blocks'}
-	<Blocks />
-{:else if demo.kind === 'purchase'}
-	<Purchase />
-{:else if demo.kind === 'rebuild'}
-	<DemoFrame action="Rebuild it again">
-		{#snippet children(run)}
-			<Rebuild days={demo.days} {run} />
+	<Scrubbed>
+		{#snippet children(progress)}
+			<Bungee {progress} />
 		{/snippet}
-	</DemoFrame>
+	</Scrubbed>
+{:else if demo.kind === 'crowd'}
+	<Scrubbed>
+		{#snippet children(progress)}
+			<Crowd {...demo} {progress} />
+		{/snippet}
+	</Scrubbed>
+{:else if demo.kind === 'blocks'}
+	<Scrubbed>
+		{#snippet children(progress)}
+			<Blocks {progress} />
+		{/snippet}
+	</Scrubbed>
+{:else if demo.kind === 'purchase'}
+	<Scrubbed>
+		{#snippet children(progress)}
+			<Purchase {progress} />
+		{/snippet}
+	</Scrubbed>
+{:else if demo.kind === 'rebuild'}
+	<Scrubbed>
+		{#snippet children(progress)}
+			<Rebuild days={demo.days} {progress} />
+		{/snippet}
+	</Scrubbed>
+{:else if demo.kind === 'straighten'}
+	<Scrubbed>
+		{#snippet children(progress)}
+			<Straighten {progress} />
+		{/snippet}
+	</Scrubbed>
+{:else if demo.kind === 'review'}
+	<Scrubbed>
+		{#snippet children(progress)}
+			<Review {progress} />
+		{/snippet}
+	</Scrubbed>
 {:else if demo.kind === 'conveyor'}
 	<DemoFrame>
 		<Conveyor {...demo} />
 	</DemoFrame>
 {:else if demo.kind === 'broadcast'}
-	<DemoFrame action="Send another">
+	<DemoFrame>
 		<Broadcast {...demo} />
 	</DemoFrame>
 {:else if demo.kind === 'race'}
-	<DemoFrame action="Race again">
+	<DemoFrame>
 		<Race {...demo} />
 	</DemoFrame>
 {:else if demo.kind === 'checks'}
-	<DemoFrame action="Ship another">
+	<DemoFrame>
 		<Checks {...demo} />
 	</DemoFrame>
 {:else if demo.kind === 'gateway'}
-	<DemoFrame action="Ask again">
+	<DemoFrame>
 		<Gateway />
 	</DemoFrame>
 {:else if demo.kind === 'gauge'}
-	<DemoFrame action="Measure again">
+	<DemoFrame>
 		<Gauge {...demo} />
 	</DemoFrame>
 {:else}
-	<DemoFrame action="Launch again">
+	<DemoFrame>
 		<Stores />
 	</DemoFrame>
 {/if}

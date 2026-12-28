@@ -1,12 +1,5 @@
 <script lang="ts">
-	interface Props {
-		lastDot?: boolean;
-		/** Drops the last dot in from above. */
-		dropping?: boolean;
-	}
-	const { lastDot = true, dropping = false }: Props = $props();
-
-	// Dotless ı, because the dots are drawn separately: the last one is the star of the site.
+	// Dotless ı: the first dot is drawn below, the last one is the moving dot of the opening.
 	const letters = ['H', 'a', 'r', 'ı', 'k', 'ı'];
 	const elements: HTMLElement[] = $state([]);
 	let root: HTMLElement;
@@ -26,7 +19,7 @@
 			y += element.offsetTop;
 		}
 		const em = parseFloat(getComputedStyle(root).fontSize);
-		return { x: x + letter.offsetWidth / 2, y: y + em * 0.175, r: em * 0.088 };
+		return { x: x + letter.offsetWidth / 2 + em * 0.029, y: y + em * 0.14, r: em * 0.1 };
 	}
 </script>
 
@@ -35,10 +28,7 @@
 		<span bind:this={elements[index]}>
 			{letter}
 			{#if index === 3}
-				<i class="dot ink"></i>
-			{/if}
-			{#if index === 5 && lastDot}
-				<i class={['dot', { dropping }]}></i>
+				<i class="dot"></i>
 			{/if}
 		</span>
 	{/each}
@@ -51,7 +41,7 @@
 		font-size: var(--wordmark, min(31vw, calc(var(--screen) * 0.42)));
 		font-weight: 800;
 		line-height: 1;
-		letter-spacing: -0.045em;
+		letter-spacing: -0.03em;
 		white-space: nowrap;
 	}
 	span {
@@ -60,38 +50,12 @@
 	}
 	.dot {
 		position: absolute;
-		left: calc(50% - 0.0225em);
-		top: 0.087em;
-		width: 0.176em;
-		height: 0.176em;
-		margin-left: -0.088em;
+		left: calc(50% + 0.029em);
+		top: 0.04em;
+		width: 0.2em;
+		height: 0.2em;
+		margin-left: -0.1em;
 		border-radius: 50%;
-		background: var(--color-dot);
-	}
-	.ink {
 		background: currentColor;
-	}
-	.dropping {
-		animation: drop 1.5s 0.2s both;
-	}
-	@keyframes drop {
-		0% {
-			transform: translateY(calc(var(--screen) * -0.9));
-			animation-timing-function: ease-in;
-		}
-		40%,
-		78%,
-		100% {
-			transform: none;
-			animation-timing-function: ease-out;
-		}
-		60% {
-			transform: translateY(-0.4em);
-			animation-timing-function: ease-in;
-		}
-		88% {
-			transform: translateY(-0.1em);
-			animation-timing-function: ease-in;
-		}
 	}
 </style>

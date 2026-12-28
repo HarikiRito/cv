@@ -1,5 +1,5 @@
 <script lang="ts">
-	const { checks }: { checks: string[] } = $props();
+	const { checks, last }: { checks: string[]; last: string } = $props();
 	const seconds = 4;
 	const stops = $derived(checks.length + 1);
 </script>
@@ -12,7 +12,7 @@
 				<b aria-hidden="true">✓</b>{check}
 			</li>
 		{/each}
-		<li class="live" style:--at="{seconds - 0.1}s"><b aria-hidden="true">✓</b>Live</li>
+		<li class="live" style:--at="{seconds - 0.1}s"><b aria-hidden="true">✓</b>{last}</li>
 	</ol>
 </div>
 
@@ -62,7 +62,7 @@
 		margin: 0 auto 14px;
 		border: 6px solid var(--color-ink);
 		border-radius: 20px;
-		background: #1f9d63;
+		background: #007a41;
 		color: white;
 		font-size: 32px;
 		animation: pass 0.45s var(--at) both;

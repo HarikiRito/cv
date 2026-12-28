@@ -1,15 +1,17 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource-variable/lexend/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 
 @theme {
-	--color-paper: #fbfaf7;
-	--color-ink: #14121f;
-	--color-soft: #5f5b69;
-	--color-line: #dcd9d0;
-	--color-dot: #ff4b2b;
-	--color-night: #2c1c47;
-	--font-sans: 'Bricolage Grotesque Variable', sans-serif;
+	--color-paper: #ffffff;
+	--color-ink: #0a1430;
+	--color-soft: #44506b;
+	--color-line: #c5d2e8;
+	--color-dot: #00a85a;
+	--color-night: #24618f;
+	--color-blue: #8fd3fe;
+	--color-sky: #e0f3ff;
+	--font-sans: 'Lexend Variable', sans-serif;
 	--font-mono: 'JetBrains Mono Variable', monospace;
 }
 
@@ -43,10 +45,10 @@
 }
 
 @utility display {
-	font-weight: 800;
-	font-size: clamp(40px, 6vw, 86px);
-	line-height: 0.98;
-	letter-spacing: -0.05em;
+	font-weight: 700;
+	font-size: clamp(36px, 5.4vw, 78px);
+	line-height: 1.06;
+	letter-spacing: -0.03em;
 }
 
 @utility pill {
@@ -60,7 +62,7 @@
 
 @utility pill-dot {
 	background: var(--color-dot);
-	color: #1d0500;
+	color: #0a1430;
 }
 
 @utility link {

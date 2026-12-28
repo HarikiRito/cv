@@ -56,12 +56,6 @@
 		arrived = scrollY >= section.offsetTop;
 	}
 
-	const climbTo = (at: number) =>
-		scrollTo({
-			top: section.offsetTop + travel() * (at * arrival + 0.002),
-			behavior: 'smooth'
-		});
-
 	$effect(onscroll);
 </script>
 
@@ -70,18 +64,24 @@
 <section class="climb" bind:this={section} aria-labelledby="climb-title">
 	<div class="pin">
 		<svg viewBox="{view.left} {-sky} {view.width} {viewHeight}" aria-hidden="true">
-			<circle cx="905" cy="170" r="80" fill="#ff9d72" />
+			<circle cx="905" cy="170" r="80" fill="#ffffff" />
 			<path
 				transform="translate({-60 * scrolled} 0)"
-				fill="#eba79f"
+				fill="#c6e8ff"
 				d="M-700 640L-300 500 0 560 250 420 480 520 760 300 1000 420 1200 300 1500 440 2100 330V1100H-700z"
 			/>
 			<path
-				fill="#7a4b86"
+				fill="#8fd0f7"
 				d="M-700 800L-300 700 60 664 180 590 330 610 520 480 660 500 860 300 960 330 1080 150 1250 330 1500 420 2100 640V1100H-700z"
 			/>
-			<path fill="#2c1c47" d="M-700 900L0 790 400 640 700 650 1200 520 2100 600V1100H-700z" />
+			<path fill="#62b6e8" d="M-700 900L0 790 400 640 700 650 1200 520 2100 600V1100H-700z" />
 			<path class="ahead" d={trailPath} />
+			<path
+				class="casing"
+				d={trailPath}
+				stroke-dasharray={trailLength}
+				stroke-dashoffset={trailLength * (1 - climbed)}
+			/>
 			<path
 				class="behind"
 				d={trailPath}
@@ -97,7 +97,14 @@
 				</g>
 			{/each}
 			{#if arrived}
-				<circle cx={dot.x} cy={dot.y - dotRadius} r={dotRadius} fill="var(--color-dot)" />
+				<circle
+					cx={dot.x}
+					cy={dot.y - dotRadius}
+					r={dotRadius}
+					fill="var(--color-dot)"
+					stroke="white"
+					stroke-width="5"
+				/>
 			{/if}
 		</svg>
 		<div class="title">
@@ -105,13 +112,9 @@
 			<ol>
 				{#each camps as camp (camp.job)}
 					<li>
-						<button
-							type="button"
-							aria-current={job?.id === camp.job ? 'step' : undefined}
-							onclick={() => climbTo(camp.at)}
+						<span aria-current={job?.id === camp.job ? 'step' : undefined}
+							>{companyOf(camp.job)}</span
 						>
-							{companyOf(camp.job)}
-						</button>
 					</li>
 				{/each}
 			</ol>
@@ -136,7 +139,7 @@
 	.climb {
 		position: relative;
 		height: calc(var(--screen) * 4);
-		background: #ffd9b8;
+		background: #e0f3ff;
 	}
 	.pin {
 		position: sticky;
@@ -151,6 +154,7 @@
 		height: 100%;
 	}
 	.ahead,
+	.casing,
 	.behind {
 		fill: none;
 		stroke-linecap: round;
@@ -160,6 +164,10 @@
 		stroke: white;
 		stroke-width: 4;
 		stroke-dasharray: 3 11;
+	}
+	.casing {
+		stroke: white;
+		stroke-width: 14;
 	}
 	.behind {
 		stroke: var(--color-dot);
@@ -174,8 +182,8 @@
 		fill: var(--color-night);
 	}
 	.camp text {
-		fill: var(--color-night);
-		stroke: #ffd9b8;
+		fill: var(--color-ink);
+		stroke: #e0f3ff;
 		stroke-width: 5px;
 		paint-order: stroke;
 		font-size: 20px;
@@ -184,7 +192,7 @@
 	.title {
 		position: absolute;
 		inset: 34px var(--gutter) auto;
-		color: var(--color-night);
+		color: var(--color-ink);
 	}
 	ol {
 		display: flex;
@@ -194,10 +202,9 @@
 		font-size: 17px;
 		font-weight: 600;
 	}
-	ol button {
+	ol span {
 		border-bottom: 3px solid transparent;
 	}
-	ol button:hover,
 	[aria-current] {
 		border-color: var(--color-dot);
 	}
@@ -207,7 +214,7 @@
 		bottom: 34px;
 		width: min(460px, 88vw);
 		min-height: 150px;
-		color: white;
+		color: var(--color-ink);
 	}
 	h3 {
 		font-size: 25px;
@@ -215,7 +222,6 @@
 		line-height: 1.15;
 	}
 	.role {
-		color: #ffc6a1;
 		font-size: 17px;
 	}
 	@media (max-width: 760px) {

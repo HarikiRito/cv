@@ -56,7 +56,6 @@
 	let leaving: ReturnType<typeof setTimeout> | undefined;
 
 	const shown = (candidate: Scene) => scene === candidate || under === candidate;
-	const dark = $derived(scene === 'ai' || scene === 'built');
 	const home = () => wordmark.above(5, hero);
 	const choice = (index: number) => options.querySelectorAll('button')[index];
 	const pause = (ms: number) => animate(ms, run.signal, () => undefined);
@@ -122,9 +121,9 @@
 			intro.style.setProperty('--wordmark', `${size}px`);
 		};
 		set(100);
-		const size = Math.max(60, Math.min((100 * width) / (name.offsetWidth - 4.5), room));
+		const size = Math.max(60, Math.min((100 * width) / (name.offsetWidth - 3), room));
 		set(size);
-		const inked = name.offsetWidth - size * 0.045;
+		const inked = name.offsetWidth - size * 0.03;
 		if (inked > width) set((size * width) / inked);
 	}
 
@@ -379,14 +378,9 @@
 		follow();
 	}
 
-	export function replay() {
-		scrollTo({ top: 0, behavior: 'instant' });
-		void play();
-	}
-
 	onMount(() => {
 		const observer = new ResizeObserver(measure);
-		void document.fonts.load('800 100px "Bricolage Grotesque Variable"', 'Harıkı').finally(() => {
+		void document.fonts.load('800 100px "Lexend Variable"', 'Harıkı').finally(() => {
 			measure();
 			observer.observe(hero);
 			// Someone may have skipped the intro while the font was loading.
@@ -406,7 +400,7 @@
 <svelte:window {onscroll} onkeydown={(event) => event.key === 'Escape' && void close()} />
 
 <section class="hero" bind:this={hero}>
-	<header class={{ light: dark }}>
+	<header>
 		<nav aria-label="Main">
 			<a href="#projects">Projects</a>
 			<a href="/cv">CV</a>
@@ -453,7 +447,7 @@
 
 	<div class={['final', { on: scene === 'done' }]} inert={answer !== undefined}>
 		<div class="intro" bind:this={intro}>
-			<h1 bind:this={name}><Wordmark bind:this={wordmark} lastDot={false} /></h1>
+			<h1 bind:this={name}><Wordmark bind:this={wordmark} /></h1>
 			<ul bind:this={list}>
 				{#each expertise as line (line)}
 					<li>{line}</li>
@@ -505,16 +499,7 @@
 			</div>
 		</div>
 	{:else}
-		<button
-			type="button"
-			class={['skip', { light: dark }]}
-			onclick={() => {
-				if (scene === 'done') void play();
-				else finish();
-			}}
-		>
-			{scene === 'done' ? 'Replay' : 'Skip'}
-		</button>
+		<p class="hint" aria-hidden="true">Scroll to explore</p>
 	{/if}
 	<div class={['actor', { hidden: dotHidden }]} bind:this={dotElement}></div>
 </section>
@@ -545,9 +530,6 @@
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 	}
-	.light {
-		color: white;
-	}
 	.scenes,
 	.scene {
 		position: absolute;
@@ -565,15 +547,13 @@
 	}
 	.years {
 		background: var(--color-dot);
-		color: #1d0500;
+		color: #0a1430;
 	}
 	.ai {
-		background: var(--color-night);
-		color: white;
+		background: var(--color-blue);
 	}
 	.built {
-		background: var(--color-ink);
-		color: white;
+		background: var(--color-sky);
 	}
 	/* While it closes, the last scene has to sit above the finished screen. */
 	.scenes:has(.closing.on) {
@@ -614,9 +594,9 @@
 		width: max-content;
 	}
 	.intro ul {
-		font-size: clamp(18px, 2.15vw, 38px);
-		font-weight: 600;
-		line-height: 1.2;
+		font-size: clamp(17px, 1.9vw, 34px);
+		font-weight: 500;
+		line-height: 1.3;
 		letter-spacing: -0.015em;
 	}
 	.intro li {
@@ -631,11 +611,11 @@
 		font-weight: 600;
 	}
 	.options button {
-		padding: 0.17em 0;
-		font-size: min(4vw, calc(var(--short) * 7.6));
+		padding: 0.24em 0;
+		font-size: min(3.5vw, calc(var(--short) * 6.6));
 		font-weight: 800;
 		line-height: 1;
-		letter-spacing: -0.045em;
+		letter-spacing: -0.03em;
 		text-align: left;
 		transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.2, 1);
 	}
@@ -678,13 +658,13 @@
 		padding: 64px var(--gutter) 56px;
 		overflow-y: auto;
 		background: var(--color-dot);
-		color: #1d0500;
+		color: #0a1430;
 	}
 	.answer h2 {
-		font-size: min(10.6vw, 21svh);
+		font-size: min(8.4vw, 17svh);
 		font-weight: 800;
-		line-height: 0.88;
-		letter-spacing: -0.05em;
+		line-height: 1.02;
+		letter-spacing: -0.03em;
 		outline: 0;
 	}
 	.answer p {
@@ -703,10 +683,10 @@
 	.email {
 		padding: 14px 28px;
 		border-radius: 99px;
-		background: #1d0500;
+		background: #0a1430;
 		color: white;
 	}
-	.skip {
+	.hint {
 		position: absolute;
 		right: var(--gutter);
 		bottom: 18px;
@@ -714,7 +694,7 @@
 		font-size: 17px;
 		font-weight: 600;
 	}
-	:global(html:not(.js)) .skip {
+	:global(html:not(.js)) .hint {
 		display: none;
 	}
 	.actor {
@@ -741,16 +721,16 @@
 			gap: 2svh;
 		}
 		.intro ul {
-			font-size: clamp(14px, 4.6vw, 32px);
+			font-size: clamp(13px, 4.1vw, 30px);
 		}
 		.intro li {
 			padding: 0.3em 0;
 		}
 		.options button {
-			font-size: min(8.7vw, 5.2svh);
+			font-size: min(7.4vw, 4.6svh);
 		}
 		.answer h2 {
-			font-size: 15vw;
+			font-size: 12vw;
 		}
 	}
 </style>

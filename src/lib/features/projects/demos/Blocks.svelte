@@ -2,7 +2,7 @@
 	import { flip } from 'svelte/animate';
 
 	// The same six blocks every time. Only their order and width (in columns of 6) change.
-	const blocks = ['#14121f', '#ff4b2b', '#7a4b86', '#ffc83d', '#8fb7cc', '#ffffff'];
+	const blocks = ['#0a1430', '#00a85a', '#8fd3fe', '#6fdca6', '#a9dcfd', '#ffffff'];
 	const pages = [
 		[
 			[0, 6],
@@ -30,12 +30,13 @@
 		]
 	] as const;
 	const names = ['Home page', 'News page', 'Race page'];
-	let page = $state(0);
+	const { progress }: { progress: number } = $props();
+	const page = $derived(Math.min(pages.length - 1, Math.floor(progress * pages.length)));
 </script>
 
 <div class="scene">
 	<div class="browser" aria-hidden="true">
-		{#each pages[page % pages.length] ?? [] as [block, columns] (block)}
+		{#each pages[page] ?? [] as [block, columns] (block)}
 			<i
 				animate:flip={{ duration: 700 }}
 				style:background={blocks[block]}
@@ -43,8 +44,7 @@
 			></i>
 		{/each}
 	</div>
-	<p aria-live="polite">{names[page % names.length]}</p>
-	<button type="button" class="pill" onclick={() => page++}>Build another page</button>
+	<p aria-live="polite">{names[page]}</p>
 </div>
 
 <style>
@@ -63,10 +63,10 @@
 		padding: 38px 14px 14px;
 		border: 7px solid var(--color-ink);
 		border-radius: 22px;
-		background: #f4f2ec;
+		background: #f1f9ff;
 	}
 	i {
-		border: 2px solid #0000001f;
+		border: 2px solid #0a14302b;
 		border-radius: 10px;
 	}
 	p {

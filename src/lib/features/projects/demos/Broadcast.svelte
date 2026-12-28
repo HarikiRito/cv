@@ -37,7 +37,7 @@
 		height: 112px;
 		border-radius: 50%;
 		background: var(--color-dot);
-		color: #1d0500;
+		color: #0a1430;
 		text-align: center;
 		line-height: 1.1;
 		animation: press 0.5s;
@@ -90,7 +90,7 @@
 		padding: 9px 5px;
 		border-radius: 9px;
 		background: var(--color-dot);
-		color: #1d0500;
+		color: #0a1430;
 		font-size: 15px;
 		line-height: 1.1;
 		animation: pop 0.4s 1s cubic-bezier(0.2, 1.7, 0.4, 1) both;

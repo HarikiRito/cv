@@ -56,7 +56,7 @@
 	}
 	.before i {
 		border: 3px solid var(--color-ink);
-		background: #cfcbc0;
+		background: #b9c9e4;
 		clip-path: polygon(0 12%, 38% 0, 70% 14%, 100% 4%, 92% 60%, 100% 100%, 46% 90%, 6% 100%);
 	}
 	.after i {
@@ -76,7 +76,7 @@
 		inset: auto 0 22px;
 		height: 14px;
 		border-radius: 7px;
-		background: repeating-linear-gradient(90deg, var(--color-ink) 0 22px, #45415a 22px 44px);
+		background: repeating-linear-gradient(90deg, var(--color-ink) 0 22px, #3c4a70 22px 44px);
 		background-size: 44px;
 		animation: belt 0.36s linear infinite;
 	}

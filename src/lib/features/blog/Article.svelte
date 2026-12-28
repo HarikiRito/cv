@@ -65,7 +65,7 @@
 			padding: 18px 20px;
 			border-radius: 14px;
 			background: var(--color-ink);
-			color: #f6f1ff;
+			color: #f1f9ff;
 			line-height: 1.5;
 		}
 	}

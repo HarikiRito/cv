@@ -15,9 +15,9 @@ export const trail: TrailPoint[] = [
 	{ x: 520, y: 480, job: 'ntq' },
 	{ x: 660, y: 500 },
 	{ x: 700, y: 460, job: 'gts' },
-	{ x: 860, y: 300 },
+	{ x: 860, y: 300, job: 'vitex' },
 	{ x: 960, y: 330 },
-	{ x: 1080, y: 150, job: 'vitex' }
+	{ x: 1080, y: 150, job: 'epicshot' }
 ];
 
 let travelled = 0;

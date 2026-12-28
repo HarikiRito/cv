@@ -20,7 +20,7 @@
 
 <svelte:window {onscroll} onresize={onscroll} />
 
-<main style:--color={project.color}>
+<main>
 	<header style:view-transition-name="project-{project.slug}">
 		<h1 class="display">{project.name}</h1>
 		<p class="tagline">{project.tagline}</p>
@@ -42,10 +42,7 @@
 
 	<ol bind:this={list}>
 		<li class="line" aria-hidden="true"><i style:top="{progress * 100}%"></i></li>
-		{#each project.milestones as milestone, i (milestone.title)}
-			{#if milestone.chapter && milestone.chapter !== project.milestones[i - 1]?.chapter}
-				<li class="chapter"><h2>{milestone.chapter}</h2></li>
-			{/if}
+		{#each project.milestones as milestone (milestone.title)}
 			<li class="milestone" id={milestoneId(milestone.title)}>
 				<div class="text">
 					<h3>{milestone.title}</h3>
@@ -65,7 +62,6 @@
 		<a
 			class="next"
 			href="/projects/{next.slug}"
-			style:--color={next.color}
 			style:view-transition-name={next === project ? undefined : `project-${next.slug}`}
 		>
 			Next project<b>{next.name}</b>
@@ -79,7 +75,7 @@
 		margin: 0 12px;
 		padding: clamp(48px, 9vw, 120px) max(22px, calc(var(--gutter) - 12px)) 44px;
 		border-radius: 26px;
-		background: var(--color);
+		background: var(--color-blue);
 	}
 	h1 {
 		font-size: clamp(48px, 9vw, 132px);
@@ -123,12 +119,6 @@
 		border-radius: 50%;
 		background: var(--color-dot);
 	}
-	.chapter {
-		padding: 20px 0 10px;
-		font-size: 22px;
-		font-weight: 700;
-		color: var(--color-soft);
-	}
 	.milestone {
 		display: grid;
 		grid-template-columns: 0.8fr 1.2fr;
@@ -139,7 +129,7 @@
 	h3 {
 		font-size: clamp(32px, 3.9vw, 54px);
 		font-weight: 800;
-		letter-spacing: -0.045em;
+		letter-spacing: -0.03em;
 		line-height: 1;
 	}
 	.text > p {
@@ -165,7 +155,7 @@
 		min-height: 440px;
 		padding: clamp(16px, 2.6vw, 40px);
 		border-radius: 26px;
-		background: color-mix(in oklab, var(--color) 38%, white);
+		background: var(--color-sky);
 	}
 	.tech {
 		max-width: 1320px;
@@ -182,13 +172,13 @@
 		width: 100%;
 		padding: 40px max(22px, calc(var(--gutter) - 12px));
 		border-radius: 26px;
-		background: var(--color);
+		background: var(--color-blue);
 	}
 	.next b {
 		display: block;
 		font-size: clamp(36px, 6vw, 86px);
 		font-weight: 800;
-		letter-spacing: -0.05em;
+		letter-spacing: -0.03em;
 		line-height: 1;
 	}
 	.next:hover b {
