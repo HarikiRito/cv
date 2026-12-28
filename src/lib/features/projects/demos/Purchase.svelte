@@ -44,13 +44,13 @@
 			transform 0.5s 0.7s cubic-bezier(0.2, 2, 0.4, 1);
 	}
 	.paid i {
-		background: #b5d6ff;
+		background: #c6e8ff;
 	}
 	.paid i:nth-child(2) {
 		background: #6fdca6;
 	}
 	.paid i:nth-child(3) {
-		background: #8ec0ff;
+		background: #a9dcfd;
 	}
 	svg {
 		position: absolute;

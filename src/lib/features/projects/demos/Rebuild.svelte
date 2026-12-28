@@ -43,7 +43,7 @@
 	.phone i {
 		border: 2px dashed #8a9cc0;
 		border-radius: 8px;
-		background: #eef6ff;
+		background: #f1f9ff;
 	}
 	.phone i:nth-child(-n + 2),
 	.phone i:last-child {
@@ -55,7 +55,7 @@
 		animation: build 0.45s cubic-bezier(0.2, 1.8, 0.4, 1);
 	}
 	.phone .done:nth-child(2) {
-		background: #8ec0ff;
+		background: #a9dcfd;
 	}
 	.phone .done:last-child {
 		border-radius: 99px;

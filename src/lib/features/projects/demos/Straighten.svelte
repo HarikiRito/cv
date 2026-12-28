@@ -13,10 +13,10 @@
 		</defs>
 		<g clip-path="url(#photo)">
 			<g transform="rotate({angle} 240 150) translate(240 150) scale(1.32) translate(-240 -150)">
-				<rect x="-60" y="-60" width="600" height="420" fill="#b5d6ff" />
+				<rect x="-60" y="-60" width="600" height="420" fill="#c6e8ff" />
 				<circle cx="370" cy="88" r="28" fill="white" />
-				<path d="M-60 190 70 105l90 66 96-88 116 92 60-42 108 62v90H-60z" fill="#8ec0ff" />
-				<path d="M-60 206h600v160H-60z" fill="var(--color-blue)" />
+				<path d="M-60 190 70 105l90 66 96-88 116 92 60-42 108 62v90H-60z" fill="#a9dcfd" />
+				<path d="M-60 206h600v160H-60z" fill="#62b6e8" />
 				<path d="M-60 206h600" stroke="white" stroke-width="3" />
 				<path d="M240-60v170" stroke="var(--color-ink)" stroke-width="3" />
 				<g stroke="var(--color-night)" stroke-width="11" stroke-linecap="round">

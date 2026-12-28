@@ -22,7 +22,7 @@
 
 {#snippet person(angle: number)}
 	<g transform="rotate({angle})">
-		<path d="M-13-6h26l4 40h-34z" fill="#0a2a6b" />
+		<path d="M-13-6h26l4 40h-34z" fill="#24618f" />
 		<path
 			d="M-9 34v28M9 34v28M-14 2l-22 22M14 2l22 22"
 			stroke="#0a1430"
@@ -36,8 +36,8 @@
 
 <div class="site">
 	<svg viewBox="0 0 640 640" aria-hidden="true">
-		<path d="M270 118h400v26H270z" fill="#0a2a6b" />
-		<path d="M390 144l90 96h200v-96z" fill="#0d43cc" />
+		<path d="M270 118h400v26H270z" fill="#24618f" />
+		<path d="M390 144l90 96h200v-96z" fill="#8fd0f7" />
 		<path d={cord} fill="none" stroke="#0a1430" stroke-width="4" />
 		<g transform="translate({airborne ? 322 : 330} {jumper.y - (airborne ? 0 : 6)})">
 			{@render person(jumper.angle)}
@@ -68,7 +68,7 @@
 		margin: auto;
 		overflow: hidden;
 		border-radius: 22px;
-		background: linear-gradient(#eef6ff, #b5d6ff);
+		background: linear-gradient(#f1f9ff, #c6e8ff);
 	}
 	.phone {
 		position: absolute;
@@ -90,7 +90,7 @@
 	}
 	.photo svg {
 		border-radius: 8px;
-		background: #b5d6ff;
+		background: #c6e8ff;
 	}
 	.photo b {
 		display: block;

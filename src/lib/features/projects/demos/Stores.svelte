@@ -47,7 +47,7 @@
 	b {
 		height: 26px;
 		border-radius: 8px;
-		background: #d9e9ff;
+		background: #e0f3ff;
 	}
 	p {
 		position: absolute;

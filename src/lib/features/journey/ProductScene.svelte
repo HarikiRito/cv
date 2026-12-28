@@ -85,10 +85,10 @@
 			</div>
 			<div class="screen good" style:clip-path="inset(0 {100 - polish * 100}% 0 0)">
 				<svg viewBox="0 0 230 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-					<rect width="230" height="150" fill="#8ec0ff" />
+					<rect width="230" height="150" fill="#a9dcfd" />
 					<circle cx="172" cy="52" r="22" fill="white" />
-					<path d="M0 92q29-24 58 0t58 0 58 0 58 0v60H0z" fill="#1257ff" />
-					<path d="M-30 114q29-20 58 0t58 0 58 0 58 0 58 0v40H-30z" fill="#0a2a6b" />
+					<path d="M0 92q29-24 58 0t58 0 58 0 58 0v60H0z" fill="#8fd3fe" />
+					<path d="M-30 114q29-20 58 0t58 0 58 0 58 0 58 0v40H-30z" fill="#24618f" />
 					<path d="M62 98 104 74q12-5 12 2 0 5-10 10L68 104z" fill="white" />
 				</svg>
 				<div class="details">
@@ -194,7 +194,7 @@
 		padding: 0 calc(var(--u) * 2.4);
 		border-radius: calc(var(--u) * 2);
 		background: white;
-		box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 2) #0a2a6b26;
+		box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 2) #24618f26;
 		font-size: calc(var(--u) * 2.7);
 		font-weight: 600;
 		transform: translate(calc(var(--u) * var(--x)), calc(var(--u) * var(--y))) rotate(var(--turn));
@@ -205,10 +205,9 @@
 	}
 	.sorted .first {
 		background: var(--color-blue);
-		color: white;
 	}
 	.sorted .idea:not(.first) {
-		background: #d9e9ff;
+		background: #e0f3ff;
 		box-shadow: none;
 		color: var(--color-soft);
 	}
@@ -223,7 +222,7 @@
 		border: calc(var(--u) * 0.9) solid var(--color-ink);
 		border-radius: calc(var(--u) * 4.2);
 		background: var(--color-ink);
-		box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 5) #0a2a6b33;
+		box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 5) #24618f33;
 		transition:
 			transform 0.8s cubic-bezier(0.3, 1.15, 0.4, 1),
 			opacity 0.4s;
@@ -287,7 +286,7 @@
 	.times span {
 		padding: calc(var(--u) * 0.9) 0;
 		border-radius: calc(var(--u) * 1.4);
-		background: #eef6ff;
+		background: #f1f9ff;
 	}
 	.days b {
 		display: block;
@@ -299,7 +298,6 @@
 	}
 	.details .picked {
 		background: var(--color-blue);
-		color: white;
 	}
 	.book {
 		margin-top: auto;
@@ -385,7 +383,7 @@
 		border: calc(var(--u) * 0.7) solid white;
 		border-radius: 50%;
 		background: var(--color-dot);
-		box-shadow: 0 2px 12px #0a2a6b40;
+		box-shadow: 0 2px 12px #24618f40;
 	}
 
 	/* Build */
@@ -412,7 +410,7 @@
 		padding: calc(var(--u) * 2);
 		border-radius: calc(var(--u) * 2);
 		background: white;
-		box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 2) #0a2a6b1f;
+		box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 2) #24618f1f;
 		font-size: calc(var(--u) * 2.5);
 		font-weight: 600;
 	}
@@ -421,8 +419,7 @@
 		height: calc(var(--u) * 0.9);
 		margin-top: calc(var(--u) * 1.3);
 		border-radius: 9px;
-		background:
-			linear-gradient(var(--color-blue) 0 0) 0 / calc(var(--done) * 100%) 100% no-repeat #d9e9ff;
+		background: linear-gradient(#4aa8de 0 0) 0 / calc(var(--done) * 100%) 100% no-repeat #e0f3ff;
 	}
 	.tasks .done i {
 		background: var(--color-dot);
@@ -498,7 +495,7 @@
 		flex: 1;
 		height: calc(var(--u) * var(--h));
 		border-radius: calc(var(--u) * 1.2) calc(var(--u) * 1.2) 0 0;
-		background: #b5d6ff;
+		background: #c6e8ff;
 		transform: scaleY(var(--show));
 		transform-origin: 50% 100%;
 	}
@@ -513,7 +510,7 @@
 		padding: calc(var(--u) * 1.6) calc(var(--u) * 1.6) calc(var(--u) * 1.6) calc(var(--u) * 5);
 		border-radius: calc(var(--u) * 2);
 		background: white;
-		box-shadow: 0 calc(var(--u) * 0.8) calc(var(--u) * 3) #0a2a6b33;
+		box-shadow: 0 calc(var(--u) * 0.8) calc(var(--u) * 3) #24618f33;
 		color: var(--color-soft);
 		opacity: 0;
 		transform: translateY(calc(var(--u) * 5)) scale(0.92);

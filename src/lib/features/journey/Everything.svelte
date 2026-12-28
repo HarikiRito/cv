@@ -38,7 +38,7 @@
 	.everything {
 		position: relative;
 		height: calc(var(--screen) * 6);
-		background: #eef6ff;
+		background: #f1f9ff;
 	}
 	.pin {
 		position: sticky;

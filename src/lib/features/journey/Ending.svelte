@@ -52,8 +52,7 @@
 		min-height: 100svh;
 		padding: clamp(36px, 7svh, 84px) var(--gutter) 24px;
 		overflow: hidden;
-		background: var(--color-night);
-		color: white;
+		background: var(--color-blue);
 	}
 	h2 {
 		font-size: clamp(34px, min(6.8vw, 11.5svh), 136px);
@@ -105,7 +104,6 @@
 	}
 	.promise {
 		margin-top: 8px;
-		color: #b5d6ff;
 	}
 	.open {
 		display: flex;

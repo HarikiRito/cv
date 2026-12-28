@@ -64,7 +64,6 @@
 		padding: clamp(24px, 3.4vw, 46px);
 		border-radius: 22px;
 		background: var(--color-blue);
-		color: white;
 	}
 	.list h3,
 	.now h4 {
@@ -86,13 +85,13 @@
 		position: absolute;
 		inset: 12.5px 5px auto;
 		height: 3px;
-		background: white;
+		background: var(--color-ink);
 	}
 	.path i {
 		position: relative;
 		width: 13px;
 		height: 13px;
-		border: 3px solid white;
+		border: 3px solid var(--color-ink);
 		border-radius: 50%;
 		background: var(--color-blue);
 	}
@@ -126,8 +125,7 @@
 		padding: 0 clamp(24px, 3.4vw, 46px);
 		overflow: hidden;
 		border-radius: 22px;
-		background: #007a41;
-		color: white;
+		background: #a8e6c4;
 	}
 	.now u {
 		display: block;

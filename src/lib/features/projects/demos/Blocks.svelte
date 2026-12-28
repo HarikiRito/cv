@@ -2,7 +2,7 @@
 	import { flip } from 'svelte/animate';
 
 	// The same six blocks every time. Only their order and width (in columns of 6) change.
-	const blocks = ['#0a1430', '#00a85a', '#1257ff', '#6fdca6', '#8ec0ff', '#ffffff'];
+	const blocks = ['#0a1430', '#00a85a', '#8fd3fe', '#6fdca6', '#a9dcfd', '#ffffff'];
 	const pages = [
 		[
 			[0, 6],
@@ -63,7 +63,7 @@
 		padding: 38px 14px 14px;
 		border: 7px solid var(--color-ink);
 		border-radius: 22px;
-		background: #eef6ff;
+		background: #f1f9ff;
 	}
 	i {
 		border: 2px solid #0a14302b;

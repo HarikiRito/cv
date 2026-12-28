@@ -40,7 +40,7 @@
 	i {
 		height: 11px;
 		border-radius: 6px;
-		background: #5c7fc4;
+		background: #7fb4d8;
 	}
 	.flagged {
 		background: white;
@@ -74,15 +74,12 @@
 		justify-self: end;
 		border-radius: 20px 20px 5px;
 		background: var(--color-blue);
-		color: white;
 		transform-origin: 100% 100%;
-	}
-	.engineer b {
-		color: white;
 	}
 	.approved {
 		background: var(--color-dot);
 	}
+	.engineer b,
 	.approved b {
 		color: var(--color-ink);
 	}

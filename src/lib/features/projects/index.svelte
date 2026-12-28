@@ -76,7 +76,6 @@
 		padding: clamp(48px, 9vw, 120px) max(22px, calc(var(--gutter) - 12px)) 44px;
 		border-radius: 26px;
 		background: var(--color-blue);
-		color: white;
 	}
 	h1 {
 		font-size: clamp(48px, 9vw, 132px);
@@ -174,7 +173,6 @@
 		padding: 40px max(22px, calc(var(--gutter) - 12px));
 		border-radius: 26px;
 		background: var(--color-blue);
-		color: white;
 	}
 	.next b {
 		display: block;

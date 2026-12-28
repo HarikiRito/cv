@@ -67,14 +67,14 @@
 			<circle cx="905" cy="170" r="80" fill="#ffffff" />
 			<path
 				transform="translate({-60 * scrolled} 0)"
-				fill="#8ec0ff"
+				fill="#c6e8ff"
 				d="M-700 640L-300 500 0 560 250 420 480 520 760 300 1000 420 1200 300 1500 440 2100 330V1100H-700z"
 			/>
 			<path
-				fill="#0d43cc"
+				fill="#8fd0f7"
 				d="M-700 800L-300 700 60 664 180 590 330 610 520 480 660 500 860 300 960 330 1080 150 1250 330 1500 420 2100 640V1100H-700z"
 			/>
-			<path fill="#0a2a6b" d="M-700 900L0 790 400 640 700 650 1200 520 2100 600V1100H-700z" />
+			<path fill="#62b6e8" d="M-700 900L0 790 400 640 700 650 1200 520 2100 600V1100H-700z" />
 			<path class="ahead" d={trailPath} />
 			<path
 				class="casing"
@@ -139,7 +139,7 @@
 	.climb {
 		position: relative;
 		height: calc(var(--screen) * 4);
-		background: #d9e9ff;
+		background: #e0f3ff;
 	}
 	.pin {
 		position: sticky;
@@ -182,8 +182,8 @@
 		fill: var(--color-night);
 	}
 	.camp text {
-		fill: var(--color-night);
-		stroke: #d9e9ff;
+		fill: var(--color-ink);
+		stroke: #e0f3ff;
 		stroke-width: 5px;
 		paint-order: stroke;
 		font-size: 20px;
@@ -192,7 +192,7 @@
 	.title {
 		position: absolute;
 		inset: 34px var(--gutter) auto;
-		color: var(--color-night);
+		color: var(--color-ink);
 	}
 	ol {
 		display: flex;
@@ -214,7 +214,7 @@
 		bottom: 34px;
 		width: min(460px, 88vw);
 		min-height: 150px;
-		color: white;
+		color: var(--color-ink);
 	}
 	h3 {
 		font-size: 25px;
@@ -222,7 +222,6 @@
 		line-height: 1.15;
 	}
 	.role {
-		color: #8ec0ff;
 		font-size: 17px;
 	}
 	@media (max-width: 760px) {

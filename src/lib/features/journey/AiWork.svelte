@@ -41,15 +41,13 @@
 <style>
 	section {
 		padding: clamp(80px, 13vh, 150px) var(--gutter);
-		background: var(--color-night);
-		color: white;
+		background: var(--color-blue);
 	}
 	.intro {
 		max-width: 32em;
 		margin-top: 18px;
 		font-size: clamp(19px, 1.7vw, 26px);
 		line-height: 1.45;
-		color: #d9e9ff;
 	}
 	.flow {
 		--count: 6;
@@ -70,7 +68,7 @@
 		width: calc(100% - 100% / var(--count));
 		height: 6px;
 		border-radius: 3px;
-		background: #3d62ad;
+		background: white;
 	}
 	.flow::after {
 		background: var(--color-dot);
@@ -88,9 +86,9 @@
 		place-items: center;
 		width: 54px;
 		height: 54px;
-		border: 6px solid #3d62ad;
+		border: 6px solid white;
 		border-radius: 50%;
-		background: var(--color-night);
+		background: var(--color-blue);
 		font-size: 18px;
 		font-style: normal;
 		font-weight: 700;
@@ -126,7 +124,6 @@
 	}
 	article p {
 		margin: 12px 0 18px;
-		color: #d9e9ff;
 	}
 	article li + li {
 		margin-top: 8px;

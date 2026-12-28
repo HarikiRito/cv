@@ -56,7 +56,6 @@
 	let leaving: ReturnType<typeof setTimeout> | undefined;
 
 	const shown = (candidate: Scene) => scene === candidate || under === candidate;
-	const dark = $derived(scene === 'ai' || scene === 'built');
 	const home = () => wordmark.above(5, hero);
 	const choice = (index: number) => options.querySelectorAll('button')[index];
 	const pause = (ms: number) => animate(ms, run.signal, () => undefined);
@@ -401,7 +400,7 @@
 <svelte:window {onscroll} onkeydown={(event) => event.key === 'Escape' && void close()} />
 
 <section class="hero" bind:this={hero}>
-	<header class={{ light: dark }}>
+	<header>
 		<nav aria-label="Main">
 			<a href="#projects">Projects</a>
 			<a href="/cv">CV</a>
@@ -500,7 +499,7 @@
 			</div>
 		</div>
 	{:else}
-		<p class={['hint', { light: dark }]} aria-hidden="true">Scroll to explore</p>
+		<p class="hint" aria-hidden="true">Scroll to explore</p>
 	{/if}
 	<div class={['actor', { hidden: dotHidden }]} bind:this={dotElement}></div>
 </section>
@@ -531,9 +530,6 @@
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 	}
-	.light {
-		color: white;
-	}
 	.scenes,
 	.scene {
 		position: absolute;
@@ -555,11 +551,9 @@
 	}
 	.ai {
 		background: var(--color-blue);
-		color: white;
 	}
 	.built {
-		background: var(--color-night);
-		color: white;
+		background: var(--color-sky);
 	}
 	/* While it closes, the last scene has to sit above the finished screen. */
 	.scenes:has(.closing.on) {
