@@ -1,11 +1,12 @@
 import { posts } from '#lib/services/posts.server.js';
+import type { RequestHandler } from './$types';
 
 export const prerender = true;
 
 const xml = (text: string) =>
 	text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-export const GET = ({ url }) => {
+export const GET: RequestHandler = ({ url }) => {
 	const items = posts.map((post) => {
 		const link = `${url.origin}/blog/${post.slug}`;
 		return `<item><title>${xml(post.title)}</title><link>${link}</link><guid>${link}</guid><pubDate>${new Date(post.date).toUTCString()}</pubDate><description>${xml(post.summary)}</description></item>`;
