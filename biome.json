@@ -1,0 +1,66 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+	"files": {
+		"includes": [
+			"src/**/*.ts",
+			"src/**/*.css",
+			"*.json",
+			"*.ts",
+			"*.js",
+			"!**/*.svelte",
+			"!**/node_modules",
+			"!**/build",
+			"!**/dist",
+			"!**/coverage",
+			"!**/.svelte-kit"
+		]
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"style": {
+				"useConst": "error",
+				"noNonNullAssertion": "off",
+				"useBlockStatements": "off",
+				"noParameterAssign": "warn"
+			},
+			"suspicious": {
+				"noExplicitAny": "error",
+				"noVar": "error",
+				"noRedeclare": "warn",
+				"noShadowRestrictedNames": "warn",
+				"noArrayIndexKey": "off"
+			},
+			"complexity": {
+				"noForEach": "off",
+				"noBannedTypes": "warn",
+				"useArrowFunction": "off",
+				"noStaticOnlyClass": "off",
+				"noThisInStatic": "off"
+			},
+			"a11y": {
+				"useKeyWithClickEvents": "warn",
+				"useFocusableInteractive": "warn",
+				"noSvgWithoutTitle": "warn"
+			},
+			"security": {
+				"noDangerouslySetInnerHtml": "warn"
+			}
+		}
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab",
+		"indentWidth": 2,
+		"lineWidth": 100
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "single",
+			"trailingCommas": "none"
+		}
+	},
+	"css": { "parser": { "tailwindDirectives": true } },
+	"assist": { "actions": { "source": { "organizeImports": "on" } } }
+}

@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+@theme {
+	--color-paper: #fbfaf7;
+	--color-ink: #14121f;
+	--color-soft: #5f5b69;
+	--color-line: #dcd9d0;
+	--color-dot: #ff4b2b;
+	--color-night: #2c1c47;
+	--font-sans: "Bricolage Grotesque Variable", sans-serif;
+	--font-mono: "JetBrains Mono Variable", monospace;
+}
+
+:root {
+	/* Height of one screen. Set in px on load so phone browser bars do not make scenes jump. */
+	--screen: 100svh;
+	--gutter: clamp(20px, 4.4vw, 64px);
+}
+
+@layer base {
+	html {
+		overflow-x: clip;
+	}
+	body {
+		@apply bg-paper font-sans text-ink antialiased;
+		font-size: 19px;
+		line-height: 1.5;
+	}
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+	button {
+		cursor: pointer;
+	}
+	:focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: 4px;
+	}
+}
+
+@utility display {
+	font-weight: 800;
+	font-size: clamp(40px, 6vw, 86px);
+	line-height: 0.98;
+	letter-spacing: -0.05em;
+}
+
+@utility pill {
+	display: inline-block;
+	border-radius: 99px;
+	padding: 12px 28px;
+	font-weight: 700;
+	background: var(--color-ink);
+	color: white;
+}
+
+@utility pill-dot {
+	background: var(--color-dot);
+	color: #1d0500;
+}
+
+@utility link {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after,
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation-duration: 0.01ms !important;
+		animation-delay: 0s !important;
+		transition: none !important;
+	}
+}

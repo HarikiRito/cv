@@ -1,34 +1,40 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Hariki
 
-## Getting Started
+Personal site and CV. SvelteKit, prerendered to static files, hosted on Vercel. No database, no API.
 
-First, run the development server:
+## Develop
 
-```bash
-npm run dev
-# or
-yarn dev
+Needs Bun 1.5 and Node 24.
+
+```sh
+bun install
+bun run dev      # http://localhost:5173
+bun run lint     # lint:fix to repair
+bun run check
+bun run test
+bun run build    # static files in build/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Name, email, services | `src/lib/content/profile.ts` |
+| Jobs (the climb and the CV) | `src/lib/content/career.ts` |
+| Projects and their milestones | `src/lib/content/projects.ts` |
+| Blog posts | `src/posts/*.md`, the file name is the URL |
+| Animated demos | `src/lib/features/projects/demos/` |
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+A blog post starts with its details:
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+```md
+---
+title: How this site works
+date: 2026-12-28
+summary: One line for the list and for search results.
+---
+```
 
-## Learn More
+A new job also needs a point on the mountain, in `src/lib/features/journey/trail.ts`. The tests check that they match.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The previous Next.js version is on the `backup/nextjs-2022` branch.
